@@ -56,7 +56,7 @@
         section.band { background: var(--band); border-top-color: #d6e4ef; }
         section.dark { background: var(--navy); color: var(--white); border-top: 0; }
         section.dark h2 { color: var(--white); }
-        section.dark .lede { color: #b8c4d4; }
+        section.dark .lede, section.dark .fine { color: #b8c4d4; }
         #analytics .lede { font-size: 0.95rem; }
         section.dark .tab strong { color: var(--white); }
         section.dark .tab span { color: rgba(255,255,255,0.7); }
@@ -754,6 +754,7 @@
                         <div class="view-foot"><span id="viewCap">Location Ranking</span><button type="button" class="arrow" id="viewOpen">Open the sample analysis</button></div>
                     </div>
                 </div>
+                <p class="fine">Neighborhood labels assume a standard express project: $4.5 million, an 80% loan at 7.5% over 25 years, and about $400,000 a year in fixed costs. A Recommended area has spots where that project covers its debt even in a weak year.</p>
             </div>
         </section>
 
@@ -798,7 +799,7 @@
                             <div class="proof" role="group" aria-roledescription="slide" aria-label="Hamilton County market study">
                                 <h3 class="cs-title">Market study, Hamilton County, Ohio</h3>
                                 <div class="stat"><b>678</b><span>Neighborhoods ranked by traffic, customer fit, competition and projected revenue.</span></div>
-                                <div class="stat"><b>24</b><span>Recommended locations. The top site scored 74.3 out of 100 with a 0.3% chance of a loss.</span></div>
+                                <div class="stat"><b>33</b><span>Recommended locations. The top site scored 74.3 out of 100 with a 0.3% chance of a loss.</span></div>
                             </div>
                             </div></div>
                             <div class="cs-nav">
@@ -915,7 +916,7 @@
                     <p class="demo-more" aria-hidden="true">Scroll for more &darr;</p>
                 </aside>
             </div>
-            <div class="demo-stats"><div><strong>678</strong><span>block groups ranked</span></div><div><strong>24</strong><span>recommended locations</span></div><div><strong>94.8%</strong><span>of locations above break-even</span></div><div><strong>48,125</strong><span>vehicles a day on the busiest reachable road</span></div><div><strong>74.3</strong><span>top site score, out of 100</span></div></div>
+            <div class="demo-stats"><div><strong>678</strong><span>block groups ranked</span></div><div><strong>33</strong><span>recommended locations</span></div><div><strong>94.8%</strong><span>of locations above break-even</span></div><div><strong>48,125</strong><span>vehicles a day on the busiest reachable road</span></div><div><strong>74.3</strong><span>top site score, out of 100</span></div></div>
             <p class="demo-dialog-note">Sample analysis of Hamilton County, Ohio. In the full report, maps are interactive: zoom in and hover over any area to see its numbers.</p>
         </dialog>
         <dialog class="demo-dialog demo-rich" id="demo-02" aria-labelledby="demo-02-title">
@@ -1077,22 +1078,22 @@
                         <tr class="grp"><th colspan="2">Revenue across likely years</th></tr>
                         <tr><td>Median</td><td>$1.87M</td></tr>
                         <tr><td>Average</td><td>$1.94M</td></tr>
-                        <tr><td>Bad year (1 in 20)</td><td>$965K</td></tr>
+                        <tr><td>Bad year (1 in 20)</td><td>$964K</td></tr>
                         <tr><td>Average of the worst 5%</td><td>$798K</td></tr>
                     </table>
                     <p class="demo-card-kicker demo-card-sub">Block groups by chance of a loss</p>
                     <table class="demo-rank">
                         <thead><tr><th>Band</th><th>Block groups</th><th>Chance of a loss</th></tr></thead>
                         <tbody>
-                            <tr><td>Low</td><td>540</td><td>Under 15%</td></tr>
+                            <tr><td>Low</td><td>541</td><td>Under 15%</td></tr>
                             <tr><td>Medium</td><td>78</td><td>15-25%</td></tr>
-                            <tr><td>High</td><td>60</td><td>Over 25%</td></tr>
+                            <tr><td>High</td><td>59</td><td>Over 25%</td></tr>
                         </tbody>
                     </table>
                     <p class="demo-more" aria-hidden="true">Scroll for more &darr;</p>
                 </aside>
             </div>
-            <div class="demo-stats"><div><strong>540</strong><span>low-risk block groups, under 15%</span></div><div><strong>0.3%</strong><span>lowest chance of a loss</span></div><div><strong>8.5%</strong><span>median chance of a loss</span></div><div><strong>60</strong><span>high-risk block groups, over 25%</span></div><div><strong>$965K</strong><span>best bad-year revenue (1 in 20)</span></div></div>
+            <div class="demo-stats"><div><strong>541</strong><span>low-risk block groups, under 15%</span></div><div><strong>0.3%</strong><span>lowest chance of a loss</span></div><div><strong>8.6%</strong><span>median chance of a loss</span></div><div><strong>59</strong><span>high-risk block groups, over 25%</span></div><div><strong>$964K</strong><span>best bad-year revenue (1 in 20)</span></div></div>
             <p class="demo-dialog-note">Sample analysis of Hamilton County, Ohio. In the full report, maps are interactive: zoom in and hover over any area to see its numbers.</p>
         </dialog>
         <dialog class="demo-dialog demo-rich" id="demo-06" aria-labelledby="demo-06-title">
@@ -1120,7 +1121,7 @@
                         <tr class="grp"><th colspan="2">Near the top site</th></tr>
                         <tr><td>Car washes within 8 km</td><td>17</td></tr>
                         <tr class="grp"><th colspan="2">County market</th></tr>
-                        <tr><td>Car washes mapped</td><td>101</td></tr>
+                        <tr><td>Car washes mapped</td><td>99</td></tr>
                         <tr><td>Registered car wash businesses, 2023</td><td>48</td></tr>
                         <tr><td>Registered per 10,000 residents</td><td>0.58</td></tr>
                         <tr><td>Ohio county median</td><td>0.46</td></tr>
@@ -1142,7 +1143,7 @@
                     <p class="demo-more" aria-hidden="true">Scroll for more &darr;</p>
                 </aside>
             </div>
-            <div class="demo-stats"><div><strong>101</strong><span>car washes in the county</span></div><div><strong>1.3 km</strong><span>median distance to the nearest</span></div><div><strong>41</strong><span>block groups 3+ km from a competitor</span></div><div><strong>0.58</strong><span>washes per 10,000 residents</span></div><div><strong>+26.3%</strong><span>more establishments since 2012</span></div></div>
+            <div class="demo-stats"><div><strong>99</strong><span>car washes in the county</span></div><div><strong>1.3 km</strong><span>median distance to the nearest</span></div><div><strong>42</strong><span>block groups 3+ km from a competitor</span></div><div><strong>0.58</strong><span>washes per 10,000 residents</span></div><div><strong>+26.3%</strong><span>more establishments since 2012</span></div></div>
             <p class="demo-dialog-note">Sample analysis of Hamilton County, Ohio. In the full report, maps are interactive: zoom in and hover over any area to see its numbers.</p>
         </dialog>
         <dialog class="demo-dialog demo-rich" id="demo-07" aria-labelledby="demo-07-title">
@@ -1178,16 +1179,16 @@
                     <table class="demo-rank">
                         <thead><tr><th>Opportunity</th><th>Score</th><th>Block groups</th></tr></thead>
                         <tbody>
-                            <tr><td>High</td><td>75-100</td><td>9</td></tr>
-                            <tr><td>Moderate</td><td>50-75</td><td>75</td></tr>
-                            <tr><td>Low</td><td>25-50</td><td>280</td></tr>
-                            <tr><td>Minimal</td><td>Under 25</td><td>314</td></tr>
+                            <tr><td>High</td><td>75-100</td><td>11</td></tr>
+                            <tr><td>Moderate</td><td>50-75</td><td>77</td></tr>
+                            <tr><td>Low</td><td>25-50</td><td>279</td></tr>
+                            <tr><td>Minimal</td><td>Under 25</td><td>311</td></tr>
                         </tbody>
                     </table>
                     <p class="demo-more" aria-hidden="true">Scroll for more &darr;</p>
                 </aside>
             </div>
-            <div class="demo-stats"><div><strong>$37.1M</strong><span>market revenue today</span></div><div><strong>+1.4%</strong><span>market growth from one site</span></div><div><strong>+$533K</strong><span>new market revenue per added wash</span></div><div><strong>95%</strong><span>likely range reported</span></div><div><strong>9</strong><span>block groups with high opportunity</span></div></div>
+            <div class="demo-stats"><div><strong>$37.1M</strong><span>market revenue today</span></div><div><strong>+1.4%</strong><span>market growth from one site</span></div><div><strong>+$533K</strong><span>new market revenue per added wash</span></div><div><strong>95%</strong><span>likely range reported</span></div><div><strong>11</strong><span>block groups with high opportunity</span></div></div>
             <p class="demo-dialog-note">Sample analysis of Hamilton County, Ohio. In the full report, maps are interactive: zoom in and hover over any area to see its numbers.</p>
         </dialog>
         <dialog class="demo-dialog demo-rich" id="demo-08" aria-labelledby="demo-08-title">
