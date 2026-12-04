@@ -381,6 +381,12 @@
 
         var preset = new URLSearchParams(location.search).get('need');
         if (preset && need.querySelector('option[value="' + preset + '"]')) need.value = preset;
+        else if (preset && / \+ /.test(preset)) {
+            // From the calculator with several services ticked: show them all as one choice
+            var combo = document.createElement('option');
+            combo.value = combo.textContent = preset.slice(0, 120);
+            need.insertBefore(combo, need.options[1]); need.value = combo.value;
+        }
         // From the car count calculator: site and estimate filled in
         var params = new URLSearchParams(location.search);
         if (params.get('site')) document.getElementById('site').value = params.get('site').slice(0, 200);

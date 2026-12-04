@@ -34,7 +34,7 @@
     dlg.className = 'calc-pop';
     dlg.setAttribute('aria-labelledby', 'calc-pop-title');
     dlg.innerHTML = '<div class="calc-pop-head"><div><h2 id="calc-pop-title">Estimate Traffic Demand</h2>'
-        + '<p>The calculator is complimentary. Enter an address and get a daily car count with a likely range (25th-75th percentile).</p></div>'
+        + '<p>The calculator is complimentary. Enter an address to get a daily car count, a likely range (25th-75th percentile) and a one-page report to share.</p></div>'
         + '<button type="button" class="calc-pop-close" aria-label="Close">&times;</button></div>';
     document.body.appendChild(dlg);
 

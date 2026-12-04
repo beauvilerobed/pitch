@@ -258,7 +258,7 @@
         <section class="hero">
             <span class="eyebrow">Car Count Calculator</span>
             <h1>How Busy Will Your Site Be?</h1>
-            <p>The calculator is complimentary. Enter an address and get a daily car count with a likely range (25th-75th percentile).</p>
+            <p>The calculator is complimentary. Enter an address to get a daily car count, a likely range (25th-75th percentile) and a one-page report to share.</p>
         </section>
 
         <div class="container">
@@ -812,7 +812,7 @@
                 if (!list.length) { return; }
                 track(btn.dataset.quote);
                 list.forEach(function (v) { track('calc-want-' + v.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')); });
-                var need = card.dataset.need || list[0];   // the form takes one need; every pick goes in the message
+                var need = card.dataset.need || list.join(' + ');   // several services show as one combined choice on the form
                 var msg = (state.mail || 'From the car count calculator\n') + 'Interested in: ' + list.join(', ') + '\n';
                 var win = EMBED && window.top !== window ? window.top : window;   // leave the homepage popup too
                 win.location.href = 'contact.html?need=' + encodeURIComponent(need) + '&site=' + encodeURIComponent(state.address) + '&msg=' + encodeURIComponent(msg);
