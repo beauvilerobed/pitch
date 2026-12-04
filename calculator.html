@@ -119,9 +119,18 @@
         .result .unit { font-size: 1.1rem; font-weight: 600; color: var(--secondary); }
         .result .range { margin-top: 14px; font-size: 1.02rem; color: var(--text-medium); }
         .result .range strong { color: var(--text-dark); }
-        .chip { display: inline-block; margin-top: 14px; padding: 5px 14px; border-radius: 999px; background: #e6f4fb; color: #03659a; font-size: 0.82rem; font-weight: 600; }
         .result .site { margin-top: 12px; font-size: 0.88rem; color: var(--text-light); }
         .result.notice .message { font: 600 1.3rem var(--head); color: var(--text-dark); max-width: 560px; margin: 6px auto 0; }
+        .result.notice .actions { justify-content: center; margin-top: 16px; }
+        .result .be { margin-top: 12px; font-size: 0.98rem; font-weight: 600; color: var(--secondary); }
+        .result .download { margin-top: 18px; }
+        .services { margin-top: 28px; padding: 24px; border: 1px solid var(--border); text-align: center; }
+        .services h3 { font-size: 1.25rem; margin-bottom: 14px; }
+        .services .actions { justify-content: center; margin-top: 0; }
+        .services + .talk { margin-top: 16px; }
+        .out { text-align: center; }
+        .out .lead { margin-bottom: 0; }
+        .out .actions { justify-content: center; }
         .talk { margin-top: 28px; padding: 24px; border-radius: var(--radius); background: var(--bg-band); text-align: center; }
         .talk h3 { font-size: 1.25rem; margin-bottom: 4px; }
         .talk p { color: var(--text-medium); margin-bottom: 16px; }
@@ -250,6 +259,16 @@
                 </ol>
                 <div id="turnstile"></div>
 
+                <!-- Out of estimates: shown on load instead of step 1 -->
+                <section class="panel out" id="panel-out" hidden>
+                    <h2>You’ve used all 10 estimates.</h2>
+                    <p class="lead">Want numbers for more sites? We’ll put together a quote.</p>
+                    <div class="actions">
+                        <a href="contact.html" class="btn btn-solid" data-goatcounter-click="calc-limit-quote">Get a Quote</a>
+                        <a href="https://calendly.com/rbeauvile-anipointresearch" class="btn btn-outline" target="_blank" rel="noopener" data-goatcounter-click="calc-limit-book-call">Book a 15-Minute Call</a>
+                    </div>
+                </section>
+
                 <!-- 1. Site -->
                 <form class="panel" id="panel-site" autocomplete="on" novalidate>
                     <h2>Where is the site, and what will it be?</h2>
@@ -297,6 +316,13 @@
                 <!-- 3. Result -->
                 <section class="panel" id="panel-result" hidden aria-live="polite">
                     <div class="result" id="result"></div>
+                    <div class="services" id="services" hidden>
+                        <h3>See what our services can do for you</h3>
+                        <div class="actions">
+                            <a href="./#services" class="btn btn-outline" data-goatcounter-click="calc-result-study-site">Study a Site</a>
+                            <a href="./#analytics" class="btn btn-outline" data-goatcounter-click="calc-result-study-market">Study the Market</a>
+                        </div>
+                    </div>
                     <div class="talk">
                         <h3>Have a project in mind?</h3>
                         <p>Let's talk. Book a call or email us.</p>
@@ -318,7 +344,6 @@
                     <li><strong>It's a guide for planning, not a promise.</strong> Actual traffic and sales can be higher or lower.</li>
                     <li><strong>The number is a typical day once you're open and settled in.</strong> The first months are often slower while people find you.</li>
                     <li><strong>"Most days" is the likely range.</strong> Busy days, slow days and bad weather can fall outside it.</li>
-                    <li><strong>The label shows how solid the estimate is.</strong> "Based on measured car counts" is the strongest; "Based on industry data" is the least detailed.</li>
                     <li><strong>The site itself matters too.</strong> Things like the exact lot, how easy it is to get in and out, how visible it is from the road, nearby competitors, prices and how the business is run all change results. A full study looks at these.</li>
                     <li><strong>Don't rely on it alone</strong> to buy land, sign a lease or apply for a loan. Talk with us or your own advisor first.</li>
                     <li>Car washes are shown in cars a day. Other businesses are shown in customers on a weekday.</li>
@@ -385,10 +410,18 @@
             return id;
         }
         var CLIENT_ID = browserId();
-        var state = { lat: null, lon: null, address: '', located: '', matched: '', map: null, marker: null, catalog: null, turnstileId: null };
+        var state = { lat: null, lon: null, address: '', located: '', matched: '', map: null, marker: null, catalog: null, turnstileId: null, last: null };
+
+        // Estimates left for this browser, as last reported by the server (the 10-per-browser limit never resets)
+        function storedLeft() {
+            var v = null;
+            try { v = localStorage.getItem('anipoint_calc_left'); } catch (e) {}
+            return v !== null && /^\d+$/.test(v) ? Number(v) : null;
+        }
+        function storeLeft(n) { try { localStorage.setItem('anipoint_calc_left', String(n)); } catch (e) {} }
 
         // ---- sample answers for the preview (only off anipointresearch.com) ----
-        var sampleUsed = 0;
+        var sampleUsed = storedLeft() !== null ? 10 - storedLeft() : 0;
         var SAMPLE_CATALOG = {
             categories: [{ key: 'car_care', label: 'Car care' }, { key: 'drive_thru_food', label: 'Drive-through food and drink' },
                          { key: 'drive_thru_services', label: 'Drive-through services' }, { key: 'fuel_convenience', label: 'Fuel and convenience' }],
@@ -477,6 +510,8 @@
         function renderDetails(t, isWash) {
             var box = $('details'), keep = {};
             box.querySelectorAll('[data-detail]').forEach(function (el) { keep[el.dataset.detail] = el.value; });
+            // keep the break-even only while the unit stays the same (cars a day vs customers a weekday)
+            var keepBreakeven = $('d-breakeven') && $('d-breakeven').dataset.wash === String(!!isWash) ? $('d-breakeven').value : '';
             box.innerHTML = '';
             var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || []);
             if (t && !isWash && !t.needs_building_sf) {   // optional size, used where the estimate can take it
@@ -498,6 +533,29 @@
                 var label = document.createElement('label'); label.htmlFor = id; label.textContent = f.label;
                 wrap.appendChild(label); wrap.appendChild(el); box.appendChild(wrap);
             });
+            // Owner's own break-even: stays in the browser, only used to compare with the result
+            var bw = document.createElement('div'); bw.className = 'field';
+            bw.innerHTML = '<label for="d-breakeven">Your break-even (' + (isWash ? 'cars a day' : 'customers a weekday') + ')</label>'
+                + '<input type="number" id="d-breakeven" min="1" max="100000" inputmode="numeric" data-wash="' + !!isWash + '">';
+            box.appendChild(bw);
+            if (keepBreakeven) { $('d-breakeven').value = keepBreakeven; }
+        }
+        function breakeven() {
+            var v = $('d-breakeven') ? Number($('d-breakeven').value) : 0;
+            return v > 0 ? Math.round(v) : null;
+        }
+        // Every filled-in input, as label/value pairs, for the report
+        function inputsList() {
+            var out = [];
+            if (!$('f-bays').hidden) { out.push(['Bays', $('bays').value]); }
+            if (!$('f-size').hidden && $('size').value) { out.push(['Building size (sq ft)', fmt($('size').value)]); }
+            $('details').querySelectorAll('[data-detail]').forEach(function (el) {
+                if (el.value.trim()) {
+                    var lab = $('details').querySelector('label[for="' + el.id + '"]');
+                    out.push([lab ? lab.textContent : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
+                }
+            });
+            return out;
         }
         function buildingSize() {
             var t = currentType(), el = t && t.needs_building_sf ? $('size') : $('d-building_sf');
@@ -621,6 +679,8 @@
             });
         });
         $('pin-instead').addEventListener('click', function () {
+            var t = currentType();
+            if (t && t.needs_building_sf && !$('size').value) { $('site-errors').textContent = 'Add the building size for this business.'; $('size').focus(); return; }
             var z = $('zip').value.trim();
             if (!/^\d{5}/.test(z)) { $('site-errors').textContent = 'Enter the ZIP first, then drop a pin.'; $('zip').focus(); return; }
             $('site-errors').textContent = '';
@@ -635,7 +695,7 @@
         // ---- 3. result ----
         var MESSAGES = {
             limit_reached: 'You’ve used all 10 estimates.',
-            no_road: 'We can’t estimate this spot yet. There’s no traffic count close enough.',
+            no_road: 'We can’t estimate this spot automatically yet. We can study it for you.',
             outside_us: 'This spot is outside the US.',
             busy: 'We’re at today’s limit. Please try again tomorrow.',
             building_size: 'Add the building size for this business in step 1.',
@@ -665,30 +725,181 @@
                 if (d.error === 'business') { errBox.textContent = 'Please check your business choice in step 1.'; return; }
                 var kind = t ? (t.key === 'car_wash' ? $('wash').selectedOptions[0].textContent + ' car wash' : t.label) : 'Car wash';
                 var mail = 'From the car count calculator\nBusiness: ' + kind + '\n';
+                var contactHref = function (m) { return 'contact.html?site=' + encodeURIComponent(state.address) + '&msg=' + encodeURIComponent(m); };
                 if (r.ok && d.median != null) {
                     var unit = d.unit === 'cars per day' ? 'cars a day' : 'customers a weekday';
+                    var be = breakeven(), beLine = '';
+                    if (be) {
+                        beLine = d.p25 >= be ? 'Above your break-even of ' + fmt(be) + ' even on slow days.'
+                            : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the likely range.'
+                            : 'Below your break-even of ' + fmt(be) + ' on most days.';
+                    }
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
                         + '<div class="range">Most days: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
-                        + '<span class="chip">' + esc(d.tier_label) + '</span>'
-                        + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>';
+                        + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
+                        + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
+                        + '<div class="download"><button type="button" class="btn btn-outline" id="download">Download Report</button></div>';
                     $('left').textContent = d.remaining != null ? d.remaining + ' ' + (d.remaining === 1 ? 'estimate' : 'estimates') + ' left' : '';
+                    if (d.remaining != null) { storeLeft(d.remaining); }
+                    $('services').hidden = false;
+                    state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, isWash: !t || t.key === 'car_wash',
+                                   address: state.address, lat: state.lat, lon: state.lon, pin: state.located === 'pin', inputs: inputsList(), date: new Date() };
+                    $('download').addEventListener('click', downloadReport);
                     mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (most days ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
                     track('calc-result');
                 } else {
                     $('result').className = 'result notice';
-                    $('result').innerHTML = '<div class="message">' + (MESSAGES[d.error] || MESSAGES.network) + '</div>';
+                    $('result').innerHTML = '<div class="message">' + (MESSAGES[d.error] || MESSAGES.network) + '</div>'
+                        + (d.error === 'no_road' ? '<div class="actions"><a class="btn btn-solid" id="no-road-quote" href="'
+                            + esc(contactHref(mail + 'No automatic estimate for this spot\n')) + '">Get a Quote</a></div>' : '');
+                    if ($('no-road-quote')) { $('no-road-quote').addEventListener('click', function () { track('calc-no-road-quote'); }); }
                     $('left').textContent = '';
+                    $('services').hidden = true;
+                    // The 20-a-day connection cap returns the same error; only lock the page when this browser had none left
+                    if (d.error === 'limit_reached' && !storedLeft()) { storeLeft(0); }
                     track('calc-' + (d.error || 'error'));
                 }
                 $('again').hidden = d.remaining === 0 || d.error === 'limit_reached';   // nothing left to try
-                $('email-us').href = 'contact.html?site=' + encodeURIComponent(state.address) + '&msg=' + encodeURIComponent(mail);
+                $('email-us').href = contactHref(mail);
                 go(3);
                 });
             });
         }
         $('again').addEventListener('click', function () { $('street').value = ''; go(1); $('street').focus(); });
+
+        // ---- downloadable one-page report (jsPDF, loaded on first click) ----
+        function loadScript(src) {
+            return new Promise(function (resolve, reject) {
+                var s = document.createElement('script'); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s);
+            });
+        }
+        function logoData() {
+            return new Promise(function (resolve) {
+                var img = new Image();
+                img.onload = function () {
+                    try {
+                        var c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+                        c.getContext('2d').drawImage(img, 0, 0);
+                        resolve({ src: c.toDataURL('image/png'), w: img.naturalWidth, h: img.naturalHeight });
+                    } catch (e) { resolve(null); }
+                };
+                img.onerror = function () { resolve(null); };
+                img.src = 'images/logo-header.png';
+            });
+        }
+        function downloadReport() {
+            var btn = $('download'), r = state.last;
+            if (!r) { return; }
+            track('calc-download-report');
+            btn.disabled = true; btn.textContent = 'Preparing...';
+            var ready = window.jspdf ? Promise.resolve() : loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+            ready.then(logoData).then(function (logo) {
+                buildPdf(r, logo);
+                btn.disabled = false; btn.textContent = 'Download Report';
+            }).catch(function () {
+                btn.disabled = false; btn.textContent = 'Download Report';
+                alert('The report couldn’t be created. Please try again.');
+            });
+        }
+        function buildPdf(r, logo) {
+            var JS = window.jspdf.jsPDF;
+            var W = 612, H = 792, CX = W / 2, NARROW = 400;
+            var DARK = [15, 26, 43], MED = [71, 85, 105], LIGHT = [100, 116, 139], RULE = [204, 213, 223];
+            var SITE = 'https://anipointresearch.com', CAL = 'https://calendly.com/rbeauvile-anipointresearch', EMAIL = 'rbeauvile@anipointresearch.com';
+            var dateStr = r.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            var details = r.inputs.map(function (row) { return row[0] + ': ' + row[1]; }).join('; ');
+
+            // Lays out one centered column from y; run once to measure, then again to draw in the middle of the page
+            function layout(doc, y) {
+                function color(c) { doc.setTextColor(c[0], c[1], c[2]); }
+                function font(style, size) { doc.setFont('helvetica', style); doc.setFontSize(size); }
+                function line(text, style, size, c, lead, width) {
+                    font(style, size); color(c);
+                    var lines = doc.splitTextToSize(text, width || NARROW);
+                    lines.forEach(function (l) { doc.text(l, CX, y, { align: 'center' }); y += lead; });
+                }
+                // a centered row of plain and linked pieces
+                function row(parts, size) {
+                    var total = 0;
+                    parts.forEach(function (p) { font(p.url ? 'bold' : 'normal', size); total += doc.getTextWidth(p.text); });
+                    var x = CX - total / 2;
+                    parts.forEach(function (p) {
+                        font(p.url ? 'bold' : 'normal', size); color(p.url ? DARK : MED);
+                        if (p.url) {
+                            doc.textWithLink(p.text, x, y, { url: p.url });
+                            doc.setDrawColor(DARK[0], DARK[1], DARK[2]); doc.setLineWidth(0.4);
+                            doc.line(x, y + 1.8, x + doc.getTextWidth(p.text), y + 1.8);   // underline so links read as links
+                        } else { doc.text(p.text, x, y); }
+                        x += doc.getTextWidth(p.text);
+                    });
+                    y += size * 1.5;
+                }
+                function rule() { doc.setDrawColor(RULE[0], RULE[1], RULE[2]); doc.setLineWidth(0.5); doc.line(CX - 60, y, CX + 60, y); }
+
+                if (logo) { var lw = 22 * logo.w / logo.h; doc.addImage(logo.src, 'PNG', CX - lw / 2, y, lw, 22); }
+                y += 22 + 40;
+                line('Demand Estimate', 'bold', 20, DARK, 22);
+                line(r.kind, 'normal', 11, MED, 15);
+                line(r.address + (r.pin ? ' (' + r.lat.toFixed(5) + ', ' + r.lon.toFixed(5) + ')' : ''), 'normal', 11, MED, 15);
+                if (details) { line(details, 'normal', 10, LIGHT, 14); }
+                line(dateStr, 'normal', 10, LIGHT, 14);
+
+                y += 46;
+                line(fmt(r.d.median), 'bold', 48, DARK, 26);
+                line(r.unit, 'normal', 13, MED, 24);
+                line('Most days: ' + fmt(r.d.p25) + ' to ' + fmt(r.d.p75), 'normal', 12, DARK, 17);
+                if (r.beLine) { line(r.beLine, 'normal', 12, DARK, 17); }
+
+                y += 22; rule(); y += 34;
+                line('Get a Clearer Picture', 'bold', 15, DARK, 19);
+                line('This estimate is a starting point. Here is how we help you plan with confidence.', 'normal', 10.5, MED, 15, 480);
+                y += 18;
+                // three offers side by side, each with its own link
+                var offers = [
+                    { name: 'Site Evaluation', text: 'Traffic, competitors and red flags for this exact site.', cta: 'View a sample', url: SITE + '/demo/sample_site_screen.html' },
+                    { name: 'Feasibility Study', text: 'A lender-ready go or no-go, with revenue and a five-year outlook.', cta: 'View a sample', url: SITE + '/demo/sample_feasibility_report.html' },
+                    { name: 'Market Dashboards', text: 'See where demand is strongest across your whole market.', cta: 'View a sample', url: SITE + '/#analytics' }];
+                var colW = 140, gap = 26, x0 = CX - (3 * colW + 2 * gap) / 2, top = y, most = 0;
+                offers.forEach(function (o) { font('normal', 9.5); most = Math.max(most, doc.splitTextToSize(o.text, colW).length); });
+                offers.forEach(function (o, i) {
+                    var cx = x0 + i * (colW + gap) + colW / 2, yy = top;
+                    font('bold', 11.5); color(DARK); doc.text(o.name, cx, yy, { align: 'center' }); yy += 16;
+                    font('normal', 9.5); color(MED);
+                    doc.splitTextToSize(o.text, colW).forEach(function (l) { doc.text(l, cx, yy, { align: 'center' }); yy += 13; });
+                    yy = top + 16 + most * 13 + 6;
+                    font('bold', 9.5); color(DARK);
+                    var w = doc.getTextWidth(o.cta), lx = cx - w / 2;
+                    doc.textWithLink(o.cta, lx, yy, { url: o.url });
+                    doc.setDrawColor(DARK[0], DARK[1], DARK[2]); doc.setLineWidth(0.4); doc.line(lx, yy + 1.8, lx + w, yy + 1.8);
+                    if (i) { doc.setDrawColor(RULE[0], RULE[1], RULE[2]); doc.setLineWidth(0.5); var sx = x0 + i * (colW + gap) - gap / 2; doc.line(sx, top - 10, sx, yy + 4); }
+                });
+                y = top + 16 + most * 13 + 6 + 34;
+                // one clear button for the call, email underneath
+                font('bold', 11); var bt = 'Book a 15-Minute Call', bw = doc.getTextWidth(bt) + 44, bh = 30, bx = CX - bw / 2;
+                doc.setFillColor(DARK[0], DARK[1], DARK[2]); doc.rect(bx, y - 19, bw, bh, 'F');
+                doc.setTextColor(255, 255, 255); doc.text(bt, CX, y, { align: 'center' }); doc.link(bx, y - 19, bw, bh, { url: CAL });
+                y += 30;
+                row([{ text: 'or email ' }, { text: EMAIL, url: 'mailto:' + EMAIL }], 10);
+
+                y += 22; rule(); y += 26;
+                line('This is a planning estimate for a typical day once the business is open and settled in. Most days fall in the range above '
+                    + '(25th to 75th percentile); busy days, slow days and bad weather can fall outside it. The exact lot, access, visibility, '
+                    + 'competitors, prices and operations all affect results, so don\'t rely on this estimate alone to buy land, sign a lease '
+                    + 'or apply for a loan.', 'normal', 8.5, LIGHT, 12, NARROW);
+                return y;
+            }
+
+            var height = layout(new JS({ unit: 'pt', format: 'letter' }), 0);
+            var doc = new JS({ unit: 'pt', format: 'letter' });
+            layout(doc, Math.max(40, (H - 40 - height) / 2));
+            doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(LIGHT[0], LIGHT[1], LIGHT[2]);
+            doc.text('AniPoint Site Research  |  anipointresearch.com', CX, H - 32, { align: 'center' });
+
+            var slug = (r.address || 'site').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+            doc.save('AniPoint-Demand-Estimate-' + slug + '.pdf');
+        }
 
         // ---- email dialog (as on the homepage) ----
         var dlg = $('email-dialog');
@@ -700,6 +911,12 @@
         dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
 
         if (!LIVE) { $('preview-banner').hidden = false; }
+
+        // No estimates left in this browser: say so up front instead of after the map step
+        if (storedLeft() === 0) {
+            $('panel-site').hidden = true; $('panel-out').hidden = false;
+            document.querySelector('.stepper').hidden = true;
+        }
 
         // ---- inside the popup ----
         if (EMBED) {
