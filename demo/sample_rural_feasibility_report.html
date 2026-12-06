@@ -577,6 +577,28 @@
         @page { size: letter; margin: 0.8in 0.85in; }
         @media print { body { font-size: 10.5pt; } .container { max-width: none; } .header { margin: 0; padding-top: 0; }
             .content { padding: 16px 0 0; } h2, h3 { break-after: avoid; } tr, .map-wrap { break-inside: avoid; } }
+
+        .verdict { font-size: 1.18em; font-weight: 700; margin-bottom: 6px; }
+        .question { font-style: italic; color: var(--text-medium); }
+        ol.steps { margin: 6px 0 0 1.3em; }
+        ol.steps li { padding: 4px 0; }
+        .story-chart { margin: 14px 0 6px; }
+        .story-chart svg { width: 100%; height: auto; display: block; }
+        .story-chart .ch-t { font: 700 13px 'Helvetica Neue', Arial, sans-serif; fill: #1a1a1a; }
+        .story-chart .ch-v { font: 700 11px 'Helvetica Neue', Arial, sans-serif; fill: #1a1a1a; }
+        .story-chart .ch-s { font: 500 11px 'Helvetica Neue', Arial, sans-serif; fill: #555; }
+        .story-chart .ch-base { fill: #1a1a1a; }
+        .story-chart .ch-low { fill: #b8b8b8; }
+        .story-chart .ch-axis { stroke: #888; stroke-width: 1; }
+        .story-chart .ch-min { stroke: #1a1a1a; stroke-width: 1.5; stroke-dasharray: 5 4; }
+
+        .cta { margin-top: 36px; padding: 18px 0 4px; border-top: 2px solid var(--text-dark); }
+        .cta .cta-head { font-weight: 700; font-size: 1.12em; margin-bottom: 4px; }
+        .cta .cta-links { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 10px; }
+        .cta .cta-links a { font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 0.9em; font-weight: 600;
+            color: var(--text-dark); text-decoration: none; border: 1px solid var(--text-dark); padding: 9px 16px; }
+        .cta .cta-links a:first-child { background: var(--text-dark); color: #fff; }
+        @media print { .cta { display: none; } }
 </style>
 </head>
 <body>
@@ -594,7 +616,7 @@
     <div class="content">
         <p class="sample-banner">Sample report. Illustrative site on the primary commercial corridor of a rural Ohio county seat of approximately 14,000 residents, eligible for USDA Business &amp; Industry financing. No wash operates on this parcel, so no actual count is available for comparison; the Qualifications section describes how projections compare with operating washes. The vehicle count, competitors and site findings are based on actual data. Prices, costs, loan terms, and the contracts, equipment and management narratives are illustrative.</p>
 
-        <h2>Executive Summary</h2>
+        <h2>Executive Summary</h2><p class="verdict">We recommend proceeding, with conditions.</p><p>We project 291 cars a day once the wash matures, and debt coverage reaches 2.45x by year 5 against a 1.25x minimum on the $2.2 million loan.</p><p><strong>What is at stake.</strong> About $1.1 million a year in revenue once the wash matures, on a $3.0 million project. Coverage clears the minimum from year 3, or from year 5 in a slow year.</p><p class="question">The question: will a $3.0 million express car wash at this site carry its loan at the lender&#x27;s 1.25x minimum?</p><figure class="story-chart"><svg viewBox="0 0 560 230" role="img" aria-label="Debt coverage clears the 1.25x minimum from year 3 (year 5 in a slow year)"><text x="0" y="16" class="ch-t">Debt coverage clears the 1.25x minimum from year 3 (year 5 in a slow year)</text><line x1="46" y1="190" x2="550" y2="190" class="ch-axis"/><rect x="66" y="173.3" width="30" height="16.7" class="ch-base"/><rect x="100" y="196.2" width="30" height="-6.2" class="ch-low"/><text x="81.0" y="168.3" class="ch-v" text-anchor="middle">0.31</text><text x="115.0" y="191.2" class="ch-s" text-anchor="middle">-0.12</text><text x="98.0" y="206" class="ch-s" text-anchor="middle">Year 1</text><rect x="166" y="146.0" width="30" height="44.0" class="ch-base"/><rect x="200" y="175.9" width="30" height="14.1" class="ch-low"/><text x="181.0" y="141.0" class="ch-v" text-anchor="middle">0.82</text><text x="215.0" y="170.9" class="ch-s" text-anchor="middle">0.26</text><text x="198.0" y="206" class="ch-s" text-anchor="middle">Year 2</text><rect x="266" y="118.7" width="30" height="71.3" class="ch-base"/><rect x="300" y="155.7" width="30" height="34.3" class="ch-low"/><text x="281.0" y="113.7" class="ch-v" text-anchor="middle">1.34</text><text x="315.0" y="150.7" class="ch-s" text-anchor="middle">0.64</text><text x="298.0" y="206" class="ch-s" text-anchor="middle">Year 3</text><rect x="366" y="77.8" width="30" height="112.2" class="ch-base"/><rect x="400" y="125.3" width="30" height="64.7" class="ch-low"/><text x="381.0" y="72.8" class="ch-v" text-anchor="middle">2.10</text><text x="415.0" y="120.3" class="ch-s" text-anchor="middle">1.21</text><text x="398.0" y="206" class="ch-s" text-anchor="middle">Year 4</text><rect x="466" y="59.6" width="30" height="130.4" class="ch-base"/><rect x="500" y="111.8" width="30" height="78.2" class="ch-low"/><text x="481.0" y="54.6" class="ch-v" text-anchor="middle">2.45</text><text x="515.0" y="106.8" class="ch-s" text-anchor="middle">1.47</text><text x="498.0" y="206" class="ch-s" text-anchor="middle">Year 5</text><line x1="46" y1="123.3" x2="550" y2="123.3" class="ch-min"/><text x="42" y="127.3" class="ch-s" text-anchor="end">1.25x</text><rect x="46" y="216" width="10" height="10" class="ch-base"/><text x="60" y="225" class="ch-s">Base case</text><rect x="136" y="216" width="10" height="10" class="ch-low"/><text x="150" y="225" class="ch-s">Slow year (25th percentile)</text><line x1="336" y1="221" x2="362" y2="221" class="ch-min"/><text x="368" y="225" class="ch-s">Lender minimum</text></svg></figure><h3>The Project</h3>
         <p>The proposed project is a new express car wash at Rural Ohio county seat,
         with an estimated capital cost of $3,000,000, financed in part by a $2,250,000 loan.</p>
         <p>Illustrative: a new 100-foot express exterior tunnel with complimentary vacuums and a monthly membership program, sized for a small-town market, on a one-acre parcel.</p>
@@ -617,7 +639,7 @@
         <table class="checks"><tr><th>Item</th><th>Result</th><th>Finding</th></tr><tr><td>Flood</td><td class="status status-pass">Pass</td><td>Zone X: area of minimal flood hazard</td></tr><tr><td>Wetlands</td><td class="status status-pass">Pass</td><td>No NWI wetlands within ~40 m</td></tr><tr><td>Underground storage tanks</td><td class="status status-pass">Pass</td><td>No tank records within 50 m</td></tr></table>
         <h2>Market</h2>
         
-        <a id="traffic-demand"></a><h3>Traffic &amp; Demand Analysis</h3>
+        <a id="traffic-demand"></a><h3>Demand: 291 cars a day, 1.9 times break-even</h3>
         <p>At stabilized operation, an express car wash at the subject site is projected to serve
         <strong>291 vehicles per day</strong>, with a likely range of <strong>216 to
         376</strong> (25th to 75th percentile). The busiest counted road nearby carries about 16,000 vehicles per
@@ -638,7 +660,7 @@
         <tr><td>Commute 30+ minutes</td><td class="num">19%</td><td class="num">28%</td><td class="num">68</td></tr>
         </table><p>Employment within 3 miles: about 8,000 jobs (Census LODES 2024).</p>
         
-        <a id="competitive-mapping"></a><h3>Competitive Mapping</h3>
+        <a id="competitive-mapping"></a><h3>Competition: 2 washes within 3 miles, the nearest 0.5 miles away</h3>
         <p><strong>2 competing car washes within 3 miles, 2 within 1 mile. The nearest is 0.5 miles to the south. 0 front a road with higher traffic than the subject site.</strong> Competitors on higher-volume corridors may intercept trade-area traffic before
         it reaches the site; those on lower-volume roads primarily serve local demand. The projection applies no
         separate deduction for nearby competitors, because in validation testing the number of nearby washes did
@@ -655,10 +677,19 @@
         <h2>Technical</h2>
         <p>Primary access: the principal counted road, carrying
         about 16,000 vehicles per day.</p>
+        
+        <h3>Peak hour: plan for about 80 feet of stacking</h3>
+        <p>At counted express washes the busiest hour carried about 14% of the day's cars,
+        and Saturday volume ran within about 10% of weekday volume, so the busiest hour, not the day of the week, sets
+        the stacking requirement. Loading about 100 cars an hour once a line forms, the base
+        case's busiest hour brings about 41 cars, and the line stays at or below 4 vehicles 95% of the time, about 80 feet of stacking from the pay station back. Municipal stacking
+        minimums vary and should be confirmed with the site plan.</p>
+        <table class="cols-4"><tr><th></th><th class="num">Busiest hour (cars)</th><th class="num">Line, 95% of time</th>
+        <th class="num">Stacking (ft)</th></tr><tr><td>Downside (216/day)</td><td class="num">30</td><td class="num">3</td><td class="num">60</td></tr><tr><td>Base (291/day)</td><td class="num">41</td><td class="num">4</td><td class="num">80</td></tr><tr><td>Upside (376/day)</td><td class="num">53</td><td class="num">5</td><td class="num">110</td></tr></table>
         <h3>Equipment</h3>
         <p>Illustrative: a 100-foot express tunnel from an established manufacturer, with regional service support and a standard parts and labor warranty.</p>
         
-        <a id="zoning-screening"></a><h3>Zoning &amp; Feasibility Screening</h3>
+        <a id="zoning-screening"></a><h3>Site checks: 1 item to resolve</h3>
         <p>A review of public records and maps; no site visit was made. "Flag" indicates an item requiring further
         investigation; "No data" indicates that no record was available.</p>
         <table class="checks"><tr><th>Item</th><th>Result</th><th>Finding</th></tr><tr><td>Zoning</td><td class="status status-unknown">No data</td><td>No zoning layer found for this county</td></tr><tr><td>Flood</td><td class="status status-pass">Pass</td><td>Zone X: area of minimal flood hazard</td></tr><tr><td>Wetlands</td><td class="status status-pass">Pass</td><td>No NWI wetlands within ~40 m</td></tr><tr><td>Slope</td><td class="status status-flag">Flag</td><td>5.3% grade across ~60 m</td></tr><tr><td>Arterial road access</td><td class="status status-unknown">No data</td><td>OpenStreetMap unavailable (ScreeningSourceError)</td></tr><tr><td>Underground storage tanks</td><td class="status status-pass">Pass</td><td>No tank records within 50 m</td></tr></table>
@@ -678,17 +709,46 @@
         <table class="pro-forma"><tr><th></th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th><th class="num">Year 4</th><th class="num">Year 5</th></tr><tr><td>Share of stabilized volume</td><td class="num">39%</td><td class="num">51%</td><td class="num">63%</td><td class="num">81%</td><td class="num">89%</td></tr><tr><td>Vehicles per day</td><td class="num">113</td><td class="num">148</td><td class="num">183</td><td class="num">236</td><td class="num">259</td></tr><tr><td>Revenue</td><td class="num">$422,183</td><td class="num">$552,085</td><td class="num">$681,988</td><td class="num">$876,841</td><td class="num">$963,443</td></tr><tr><td>Variable costs</td><td class="num">$52,773</td><td class="num">$69,011</td><td class="num">$85,248</td><td class="num">$109,605</td><td class="num">$120,430</td></tr><tr><td>Fixed operating costs</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td></tr><tr><td>Rent</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr class="total"><td>Net operating income</td><td class="num">$69,410</td><td class="num">$183,075</td><td class="num">$296,739</td><td class="num">$467,236</td><td class="num">$543,012</td></tr><tr><td>Debt service</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td></tr><tr class="total"><td>DSCR</td><td class="num">0.31x</td><td class="num">0.82x</td><td class="num">1.34x</td><td class="num">2.10x</td><td class="num">2.45x</td></tr></table>
         <h3>Downside Case (216 vehicles per day at stabilization)</h3>
         <table class="pro-forma"><tr><th></th><th class="num">Year 1</th><th class="num">Year 2</th><th class="num">Year 3</th><th class="num">Year 4</th><th class="num">Year 5</th></tr><tr><td>Share of stabilized volume</td><td class="num">39%</td><td class="num">51%</td><td class="num">63%</td><td class="num">81%</td><td class="num">89%</td></tr><tr><td>Vehicles per day</td><td class="num">84</td><td class="num">110</td><td class="num">136</td><td class="num">175</td><td class="num">192</td></tr><tr><td>Revenue</td><td class="num">$313,373</td><td class="num">$409,795</td><td class="num">$506,218</td><td class="num">$650,851</td><td class="num">$715,133</td></tr><tr><td>Variable costs</td><td class="num">$39,172</td><td class="num">$51,224</td><td class="num">$63,277</td><td class="num">$81,356</td><td class="num">$89,392</td></tr><tr><td>Fixed operating costs</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td><td class="num">$300,000</td></tr><tr><td>Rent</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td></tr><tr class="total"><td>Net operating income</td><td class="num">-$25,799</td><td class="num">$58,571</td><td class="num">$142,940</td><td class="num">$269,495</td><td class="num">$325,741</td></tr><tr><td>Debt service</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td><td class="num">$221,979</td></tr><tr class="total"><td>DSCR</td><td class="num">-0.12x</td><td class="num">0.26x</td><td class="num">0.64x</td><td class="num">1.21x</td><td class="num">1.47x</td></tr></table>
-        <h3>Debt Service Coverage</h3>
+        <h3>Debt coverage: 2.45x by year 5, against a 1.25x minimum</h3>
         <p>Annual debt service on a $2,250,000 loan at 8.75% over 25 years is
         $221,979. The required minimum coverage is 1.25x
         (lender&#x27;s minimum for this USDA loan). Under the base case, coverage first reaches 1.25x in year 3. A stabilized wash requires approximately
         <strong>177 vehicles per day</strong> to meet 1.25x coverage.</p>
         <h3>Sensitivity: Year-5 Debt Service Coverage</h3>
         <table class="cols-4"><tr><th></th><th class="num">Downside (216/day)</th><th class="num">Base (291/day)</th><th class="num">Upside (376/day)</th></tr><tr><td>Planned price</td><td class="num">1.47x</td><td class="num">2.45x</td><td class="num">3.56x</td></tr><tr><td>Price 10% lower</td><td class="num">1.15x</td><td class="num">2.01x</td><td class="num">2.99x</td></tr></table>
-        <h2>Management</h2>
+        
+        <a id="competitor-stress"></a><h3>New-Competitor Stress Test (Excluded from the Projection)</h3>
+        <p>A study of recent car wash openings found existing washes within a mile of a new one lost a few percent of
+        their customers on average, and an express wash next to a new express wash about 15%. Under the severe case,
+        year-5 coverage remains above the 1.25x minimum.</p>
+        <table class="cols-3"><tr><th>Scenario</th><th class="num">Vehicles/day, stabilized</th>
+        <th class="num">Year-5 DSCR</th></tr><tr><td>New express wash within a mile, typical effect (4% fewer vehicles)</td><td class="num">279</td><td class="num">2.29x</td></tr><tr><td>New express wash within a mile, severe effect (15% fewer vehicles)</td><td class="num">247</td><td class="num">1.88x</td></tr></table>
+        <h3>Membership Plan Implied by the Projection</h3>
+        <p>At the base case of 291 vehicles per day, a typical membership mix (60%
+        of washes by members, 3 washes per member a month,
+        $30 a month) implies about 1,500 members at stabilization.
+        With about 7.5% of members cancelling each month, roughly 115 new members
+        a month are needed just to hold that base. Memberships would supply about 50% of
+        revenue. At the blended price, the remaining revenue implies an average single-wash price of $15.00. These figures show what the projection asks of the membership program; they do not
+        change the pro forma.</p>
+        <table class="kv">
+            <tr><td>Members at stabilization</td><td>1,500</td></tr>
+            <tr><td>New members needed each month to offset cancellations</td><td>115</td></tr>
+            <tr><td>Membership revenue a year</td><td>$541,260</td></tr>
+            <tr><td>Share of revenue from memberships</td><td>50%</td></tr>
+        </table>
+        <h3>Monthly Pattern and Seasonal Cash Flow</h3>
+        <p>Car wash volume follows the weather. Using the national seasonal pattern, year-5
+        volume peaks in December, January and February at about 332 vehicles per day and is
+        lowest in September, October and November. Membership revenue arrives every month, which steadies the slow
+        months. Coverage is lowest in September, October and November at 1.99x. Operating income covers debt service in every month. Local weather
+        drives the actual pattern; an operator's own monthly sales replace it when available.</p>
+        <table class="cols-4"><tr><th>Month (year 5, base case)</th><th class="num">Vehicles per day</th>
+        <th class="num">Revenue</th><th class="num">Monthly coverage</th></tr><tr><td>Jan</td><td class="num">332</td><td class="num">$91,527</td><td class="num">2.90x</td></tr><tr><td>Feb</td><td class="num">332</td><td class="num">$91,527</td><td class="num">2.90x</td></tr><tr><td>Mar</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>Apr</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>May</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>Jun</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>Jul</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>Aug</td><td class="num">259</td><td class="num">$80,287</td><td class="num">2.45x</td></tr><tr><td>Sep</td><td class="num">186</td><td class="num">$69,047</td><td class="num">1.99x</td></tr><tr><td>Oct</td><td class="num">186</td><td class="num">$69,047</td><td class="num">1.99x</td></tr><tr><td>Nov</td><td class="num">186</td><td class="num">$69,047</td><td class="num">1.99x</td></tr><tr><td>Dec</td><td class="num">332</td><td class="num">$91,527</td><td class="num">2.90x</td></tr></table>
+<h2>Management</h2>
         <p>Illustrative: a limited liability company owned by a local business owner with ten years of experience operating a convenience store and self-serve wash in the county, and a partner with a background in finance.</p>
         <h2>Recommendation</h2>
-        <p>Proceed, with conditions: resolve the flagged site items (slope) with the municipality and the project engineer.</p>
+        <p>Proceed, with conditions: resolve the flagged site items (slope) with the municipality and the project engineer.</p><h3>Next Steps</h3><ol class="steps"><li>Resolve the flagged site items (slope) with the municipality and the project engineer before closing.</li><li>Send this study to your lender with the loan application.</li><li>Plan the membership launch around about 115 new members a month, the pace that holds the base once the wash matures.</li></ol>
         <h2>Qualifications</h2>
         <p>This report was prepared by Robed Beauvile-Owen, PhD (Mathematics), founder of AniPoint Site Research.
         AniPoint develops vehicle count projections for car wash sites from public traffic, demographic, business
@@ -702,7 +762,7 @@
         operating car washes with published volumes:</p>
         <div class="stack"><p>Where one site does twice the business of another, the model identifies the busier site 81% of the time (78% for washes outside the fitting data), compared with 66% for road traffic alone.</p><p>Projections were typically within about 25% of actual volume for express washes in multiple states, including washes outside the fitting data; an estimate from road traffic alone typically differs by 39%.</p><p>Actual volume fell within the stated range (25th to 75th percentile) for 56% of washes, consistent with a middle-half range.</p></div>
         <p>Validation results apply to express car washes only.</p>
-        <h3>Data Sources</h3><p>Each item is drawn from one or more of the equivalent sources listed.</p><table class="sources"><tr><th>Item</th><th>Equivalent sources</th></tr><tr><td>Road traffic</td><td>FHWA Highway Performance Monitoring System, 2024; State DOT traffic count programs and local traffic impact studies</td></tr><tr><td>Vehicle count and range</td><td>AniPoint model (road traffic, capture rates, 5,000 simulations), validated against operating washes</td></tr><tr><td>Residents and income within 3 miles</td><td>Census American Community Survey 5-year, 2022; Commercial demographic providers (e.g., Esri, Claritas) or state data centers</td></tr><tr><td>Age, vehicles, commuting</td><td>Commercial demographic providers (e.g., Esri, Claritas) or state data centers; Census American Community Survey 5-year, 2022</td></tr><tr><td>Employment within 3 miles</td><td>Census LEHD LODES, 2024; BLS Quarterly Census of Employment and Wages; state labor market information</td></tr><tr><td>Competing car washes</td><td>Google Places, state business registrations or a field survey; Foursquare Open Places and OpenStreetMap</td></tr><tr><td>Flood</td><td>FEMA National Flood Hazard Layer; Local floodplain maps or a surveyor&#x27;s elevation certificate</td></tr><tr><td>Wetlands</td><td>State wetland inventories or a professional wetland delineation; U.S. Fish and Wildlife Service National Wetlands Inventory</td></tr><tr><td>Slope</td><td>USGS 3D Elevation Program; County LiDAR or a topographic survey</td></tr><tr><td>Arterial road access</td><td>State DOT functional classification maps; OpenStreetMap road network</td></tr><tr><td>Underground storage tanks</td><td>EPA UST Finder; State UST and LUST databases or a Phase I environmental site assessment</td></tr><tr><td>Zoning</td><td>Zoning verification letter from the municipality; Municipal zoning maps where published</td></tr><tr><td>Washes in permitting</td><td>Municipal planning agendas and state filings (listed in the report); Direct inquiry with the planning department</td></tr><tr><td>Ramp-up by year</td><td>Other franchise disclosure documents or operator benchmark surveys; Tommy&#x27;s Express franchise disclosure document (Item 19), sites by age</td></tr><tr><td>Minimum debt coverage</td><td>SBA SOP 50 10 8 / 8.1, or the lender for USDA and conventional loans; The lender&#x27;s credit policy</td></tr><tr><td>Prices, costs, loan terms</td><td>Lender term sheet and contractor or equipment quotes; The client</td></tr></table>
+        <h3>Data Sources</h3><p>Each item is drawn from one or more of the equivalent sources listed.</p><table class="sources"><tr><th>Item</th><th>Equivalent sources</th></tr><tr><td>Road traffic</td><td>FHWA Highway Performance Monitoring System, 2024; State DOT traffic count programs and local traffic impact studies</td></tr><tr><td>Vehicle count and range</td><td>AniPoint model (road traffic, capture rates, 5,000 simulations), validated against operating washes</td></tr><tr><td>Residents and income within 3 miles</td><td>Census American Community Survey 5-year, 2022; Commercial demographic providers (e.g., Esri, Claritas) or state data centers</td></tr><tr><td>Age, vehicles, commuting</td><td>Commercial demographic providers (e.g., Esri, Claritas) or state data centers; Census American Community Survey 5-year, 2022</td></tr><tr><td>Employment within 3 miles</td><td>Census LEHD LODES, 2024; BLS Quarterly Census of Employment and Wages; state labor market information</td></tr><tr><td>Competing car washes</td><td>Google Places, state business registrations or a field survey; Foursquare Open Places and OpenStreetMap</td></tr><tr><td>Flood</td><td>FEMA National Flood Hazard Layer; Local floodplain maps or a surveyor&#x27;s elevation certificate</td></tr><tr><td>Wetlands</td><td>State wetland inventories or a professional wetland delineation; U.S. Fish and Wildlife Service National Wetlands Inventory</td></tr><tr><td>Slope</td><td>USGS 3D Elevation Program; County LiDAR or a topographic survey</td></tr><tr><td>Arterial road access</td><td>State DOT functional classification maps; OpenStreetMap road network</td></tr><tr><td>Underground storage tanks</td><td>EPA UST Finder; State UST and LUST databases or a Phase I environmental site assessment</td></tr><tr><td>Zoning</td><td>Zoning verification letter from the municipality; Municipal zoning maps where published</td></tr><tr><td>Washes in permitting</td><td>Municipal planning agendas and state filings (listed in the report); Direct inquiry with the planning department</td></tr><tr><td>Ramp-up by year</td><td>Other franchise disclosure documents or operator benchmark surveys; Tommy&#x27;s Express franchise disclosure document (Item 19), sites by age</td></tr><tr><td>Minimum debt coverage</td><td>SBA SOP 50 10 8 / 8.1, or the lender for USDA and conventional loans; The lender&#x27;s credit policy</td></tr><tr><td>Prices, costs, loan terms</td><td>Lender term sheet and contractor or equipment quotes; The client</td></tr><tr><td>Busiest hour and stacking</td><td>Hour-by-hour counts at operating express washes in local traffic studies; ITE Trip Generation Manual and local traffic impact studies</td></tr><tr><td>Monthly pattern</td><td>The operator&#x27;s own monthly sales; Operator transaction data in local traffic studies; WashTrends industry survey</td></tr><tr><td>Membership terms</td><td>Mister Car Wash Form 10-K (2025); Rinsed quarterly car wash industry reports; Point-of-sale data from comparable washes</td></tr><tr><td>New-competitor effect</td><td>Sales at comparable washes before and after a nearby opening; WashIndex study of 6,559 car wash openings, 2024-2025</td></tr></table>
         <h3>Independence</h3>
         <p>AniPoint Site Research prepared this report independently. Our fee was fixed before work began and does not depend on the conclusion, on whether a loan closes, or on whether the project is built. We have no financial interest in the site, the project, its equipment suppliers, its lenders or its brokers, and we accept no referral fees from any of them.</p>
         <h3>Limitations</h3>
@@ -710,6 +770,7 @@
         <h3>Signature</h3>
         <p>Prepared by: ______________________________ &nbsp; Date: ______________</p>
         <p>Robed Beauvile-Owen, PhD &middot; AniPoint Site Research</p>
+        <div class="cta"><p class="cta-head">Have a site or market in mind?</p><p>Book a 15-minute call, or tell us what you're evaluating and we'll help you scope the right analysis.</p><p class="cta-links"><a href="https://calendly.com/rbeauvile-anipointresearch" target="_blank" rel="noopener">Book a 15-Minute Call</a><a href="https://anipointresearch.com/contact.html" target="_top">Get a Clearer Picture</a></p></div>
     </div>
 </div>
 <script>
