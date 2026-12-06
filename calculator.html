@@ -335,8 +335,9 @@
                                 <label><input type="checkbox" value="Site Evaluation"> Site Evaluation</label>
                                 <label><input type="checkbox" value="Feasibility Study"> Feasibility Study</label>
                                 <label><input type="checkbox" value="Market Study"> Market Study</label>
+                                <label><input type="checkbox" value="Impact Study"> Impact Study</label>
                             </div>
-                            <p class="see">See samples: <a href="./#services" data-goatcounter-click="calc-result-study-site">Study a Site</a> &middot; <a href="./demo/sample_market_report.html" data-goatcounter-click="calc-result-study-market">Study the Market</a></p>
+                            <p class="see">See samples: <a href="./#services" data-goatcounter-click="calc-result-study-site">Study a Site</a> &middot; <a href="./demo/sample_market_report.html" data-goatcounter-click="calc-result-study-market">Study the Market</a> &middot; <a href="./demo/sample_impact_study.html" data-goatcounter-click="calc-result-impact-study">Impact Study</a></p>
                             <button type="button" class="btn btn-solid" data-quote="calc-services-quote" disabled>Get a Quote</button>
                         </div>
                         <div class="offer" data-need="Advisory &amp; Analytics">
@@ -906,16 +907,18 @@
                 line('Get a Clearer Picture', 'bold', 15, DARK, 19);
                 line('This estimate is a starting point. Here is how we help you plan with confidence.', 'normal', 10.5, MED, 15, 480);
                 y += 18;
-                // three offers side by side, each with its own link
+                // the offers side by side, each with its own link
                 var offers = [
                     { name: 'Site Evaluation', text: 'Traffic, competitors and red flags for this exact site.', cta: 'View a sample', url: SITE + '/demo/sample_site_screen.html' },
                     { name: 'Feasibility Study', text: 'A lender-ready go or no-go, with revenue and a five-year outlook.', cta: 'View a sample', url: SITE + '/demo/sample_feasibility_report.html' },
-                    { name: 'Market Dashboards', text: 'See where demand is strongest across your whole market.', cta: 'View a sample', url: SITE + '/demo/sample_market_report.html' }];
-                var colW = 140, gap = 26, x0 = CX - (3 * colW + 2 * gap) / 2, top = y, most = 0;
+                    { name: 'Market Dashboards', text: 'See where demand is strongest across your whole market.', cta: 'View a sample', url: SITE + '/demo/sample_market_report.html' },
+                    { name: 'Impact Study', text: 'Sales transfer and competitor impact on your existing locations.', cta: 'View a sample', url: SITE + '/demo/sample_impact_study.html' }];
+                var n = offers.length, colW = n > 3 ? 112 : 140, gap = n > 3 ? 16 : 26;
+                var x0 = CX - (n * colW + (n - 1) * gap) / 2, top = y, most = 0;
                 offers.forEach(function (o) { font('normal', 9.5); most = Math.max(most, doc.splitTextToSize(o.text, colW).length); });
                 offers.forEach(function (o, i) {
                     var cx = x0 + i * (colW + gap) + colW / 2, yy = top;
-                    font('bold', 11.5); color(DARK); doc.text(o.name, cx, yy, { align: 'center' }); yy += 16;
+                    font('bold', n > 3 ? 10.5 : 11.5); color(DARK); doc.text(o.name, cx, yy, { align: 'center' }); yy += 16;
                     font('normal', 9.5); color(MED);
                     doc.splitTextToSize(o.text, colW).forEach(function (l) { doc.text(l, cx, yy, { align: 'center' }); yy += 13; });
                     yy = top + 16 + most * 13 + 6;
