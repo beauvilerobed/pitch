@@ -183,7 +183,8 @@
         .help-card + .help-card { border-left: 1px solid var(--line); }
         .help-card h3 { font-size: 1.15rem; }
         .help-card img { width: 120px; height: 120px; margin: 20px 0 16px; border: 2px solid var(--navy); }
-        .help-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 22px; }
+        .help-card p { color: var(--muted); font-size: 0.96rem; margin-bottom: 14px; min-height: 3.2em; }   /* two lines, so buttons line up */
+        .help-grid .help-card, .help-overlay.help-8 .help-card { padding-bottom: 48px; }   /* room for the carousel dots */
         .help-card .btn { margin-top: auto; min-width: 132px; }
         .help-close { position: absolute; top: 8px; right: 12px; background: none; border: 0; font-size: 1.6rem; line-height: 1; color: var(--faint); cursor: pointer; }
         .help-close { transition: color 0.2s ease; z-index: 4; }
