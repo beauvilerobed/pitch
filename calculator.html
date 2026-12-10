@@ -551,9 +551,11 @@
             var box = $('details'), keep = {}, brandBox = $('f-brand');
             if (brandBox.parentNode === box) { box.removeChild(brandBox); }
             box.querySelectorAll('[data-detail]').forEach(function (el) { keep[el.dataset.detail] = el.value; });
+            if ($('f-chain')) { keep.chain_locations = $('d-chain_locations').value; $('f-chain').remove(); }
             // keep the break-even only while the unit stays the same (cars a day vs customers a weekday)
             var keepBreakeven = $('d-breakeven') && $('d-breakeven').dataset.wash === String(!!isWash) ? $('d-breakeven').value : '';
             box.innerHTML = '';
+            var chainBox = null;
             var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || [])
                 .filter(function (f) { return f.key !== 'brand'; });   // its own field, below
             if (t && !isWash && !t.needs_building_sf) {   // optional size, used where the estimate can take it
@@ -573,11 +575,15 @@
                 el.id = id; el.dataset.detail = f.key;
                 if (keep[f.key]) { el.value = keep[f.key]; }
                 var label = document.createElement('label'); label.htmlFor = id; label.textContent = f.label;
-                wrap.appendChild(label); wrap.appendChild(el); box.appendChild(wrap);
+                wrap.appendChild(label); wrap.appendChild(el);
+                if (f.key === 'chain_locations') {   // next to the brand: it changes the estimate when the brand isn't one we've counted
+                    wrap.id = 'f-chain'; wrap.className = 'field span-2'; chainBox = wrap;
+                } else { box.appendChild(wrap); }
             });
             // Brand: next to the business type where it changes the estimate; under Advanced for car washes
             brandBox.querySelector('small').hidden = !!isWash;   // brandBox is detached here, so not $('brand-note')
             if (isWash) { box.appendChild(brandBox); } else { $('f-size').parentNode.insertBefore(brandBox, $('f-size').nextSibling); }
+            if (chainBox) { brandBox.parentNode.insertBefore(chainBox, brandBox.nextSibling); }
             // Owner's own break-even: stays in the browser, only used to compare with the result
             var bw = document.createElement('div'); bw.className = 'field';
             bw.innerHTML = '<label for="d-breakeven">Your break-even (' + (isWash ? 'cars a day' : 'customers a weekday') + ')</label>'
@@ -594,7 +600,7 @@
             var out = [];
             if (!$('f-bays').hidden) { out.push(['Bays', $('bays').value]); }
             if (!$('f-size').hidden && $('size').value) { out.push(['Building size (sq ft)', fmt($('size').value)]); }
-            document.querySelectorAll('#details [data-detail], #f-brand [data-detail]').forEach(function (el) {
+            document.querySelectorAll('#details [data-detail], #f-brand [data-detail], #f-chain [data-detail]').forEach(function (el) {
                 if (el.value.trim()) {
                     var lab = document.querySelector('label[for="' + el.id + '"]');
                     out.push([lab ? lab.textContent : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
@@ -608,7 +614,7 @@
         }
         function readDetails() {
             var out = {};
-            document.querySelectorAll('#details [data-detail], #f-brand [data-detail]').forEach(function (el) {
+            document.querySelectorAll('#details [data-detail], #f-brand [data-detail], #f-chain [data-detail]').forEach(function (el) {
                 if (el.value.trim() && el.dataset.detail !== 'building_sf') { out[el.dataset.detail] = el.value.trim(); }
             });
             return out;
@@ -779,12 +785,10 @@
                             : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the likely range.'
                             : 'Below your break-even of ' + fmt(be) + ' on most days.';
                     }
-                    var typedBrand = (body.details && body.details.brand) || '', brandLine = '';
-                    if (d.brand_known === true) { brandLine = 'Based on counts at ' + d.brand_matched + ' locations.'; }
-                    else if (d.brand_known === false) {
-                        brandLine = typedBrand ? 'We don\u2019t have counts for ' + typedBrand + ' yet, so this uses the average for this type of business.'
-                            : 'No brand entered, so this uses the average for this type of business. Add the brand for a closer estimate.';
-                    }
+                    var brandLine = '';
+                    if (d.brand_known === true) { brandLine = 'Based on ' + d.brand_matched + ' locations.'; }
+                    else if (d.brand_known === false && d.chain_size_used) { brandLine = 'Based on coffee chains of a similar size.'; }
+                    else if (d.brand_known === false) { brandLine = 'Based on the average for this type of business.'; }
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
