@@ -123,7 +123,6 @@
         .result.notice .message { font: 600 1.3rem var(--head); color: var(--text-dark); max-width: 560px; margin: 6px auto 0; }
         .result.notice .actions { justify-content: center; margin-top: 16px; }
         .result .be { margin-top: 12px; font-size: 0.98rem; font-weight: 600; color: var(--secondary); }
-        .result .brand-line { margin-top: 10px; font-size: 0.92rem; color: var(--text-light); }
         .result .download { margin-top: 18px; }
         .offers { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-top: 28px; }
         .offer { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--border); }
@@ -302,7 +301,7 @@
                         <div class="field span-2" id="f-wash"><label for="wash">Car wash type</label><select id="wash"></select></div>
                         <div class="field span-1" id="f-bays" hidden><label for="bays">Bays</label><input type="number" id="bays" min="1" max="20" value="1"></div>
                         <div class="field span-2" id="f-size" hidden><label for="size">Building size (sq ft)</label><input type="number" id="size" min="200" max="200000" step="100"><small id="size-note">Needed to estimate this business</small></div>
-                        <div class="field span-2" id="f-brand"><label for="d-brand">Brand or name</label><input type="text" id="d-brand" maxlength="60" data-detail="brand"><small id="brand-note">Optional. Used when we have counts for the chain.</small></div>
+                        <div id="promoted" style="display: contents"></div>
                     </div>
                     <details class="advanced" id="advanced">
                         <summary>Advanced options <span>Optional. Skip any you don't know.</span></summary>
@@ -548,16 +547,14 @@
         }
         function currentType() { var key = $('business').value; return state.catalog.types.filter(function (t) { return t.key === key; })[0]; }
         function renderDetails(t, isWash) {
-            var box = $('details'), keep = {}, brandBox = $('f-brand');
-            if (brandBox.parentNode === box) { box.removeChild(brandBox); }
-            box.querySelectorAll('[data-detail]').forEach(function (el) { keep[el.dataset.detail] = el.value; });
-            if ($('f-chain')) { keep.chain_locations = $('d-chain_locations').value; $('f-chain').remove(); }
+            var box = $('details'), promoted = $('promoted'), keep = {};
+            document.querySelectorAll('#details [data-detail], #promoted [data-detail]').forEach(function (el) { keep[el.dataset.detail] = el.value; });
             // keep the break-even only while the unit stays the same (cars a day vs customers a weekday)
             var keepBreakeven = $('d-breakeven') && $('d-breakeven').dataset.wash === String(!!isWash) ? $('d-breakeven').value : '';
-            box.innerHTML = '';
-            var chainBox = null;
-            var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || [])
-                .filter(function (f) { return f.key !== 'brand'; });   // its own field, below
+            box.innerHTML = ''; promoted.innerHTML = '';
+            // the fields that change this type's estimate sit next to the business type; the rest under Advanced
+            var lead = ((state.catalog.estimate_fields || {})[t ? t.key : ''] || []);
+            var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || []);
             if (t && !isWash && !t.needs_building_sf) {   // optional size, used where the estimate can take it
                 fields = fields.concat([{ key: 'building_sf', label: 'Building size (sq ft)', kind: 'number', min: 200, max: 200000 }]);
             }
@@ -576,14 +573,8 @@
                 if (keep[f.key]) { el.value = keep[f.key]; }
                 var label = document.createElement('label'); label.htmlFor = id; label.textContent = f.label;
                 wrap.appendChild(label); wrap.appendChild(el);
-                if (f.key === 'chain_locations') {   // next to the brand: it changes the estimate when the brand isn't one we've counted
-                    wrap.id = 'f-chain'; wrap.className = 'field span-2'; chainBox = wrap;
-                } else { box.appendChild(wrap); }
+                if (lead.indexOf(f.key) >= 0) { wrap.className = 'field span-2'; promoted.appendChild(wrap); } else { box.appendChild(wrap); }
             });
-            // Brand: next to the business type where it changes the estimate; under Advanced for car washes
-            brandBox.querySelector('small').hidden = !!isWash;   // brandBox is detached here, so not $('brand-note')
-            if (isWash) { box.appendChild(brandBox); } else { $('f-size').parentNode.insertBefore(brandBox, $('f-size').nextSibling); }
-            if (chainBox) { brandBox.parentNode.insertBefore(chainBox, brandBox.nextSibling); }
             // Owner's own break-even: stays in the browser, only used to compare with the result
             var bw = document.createElement('div'); bw.className = 'field';
             bw.innerHTML = '<label for="d-breakeven">Your break-even (' + (isWash ? 'cars a day' : 'customers a weekday') + ')</label>'
@@ -600,7 +591,7 @@
             var out = [];
             if (!$('f-bays').hidden) { out.push(['Bays', $('bays').value]); }
             if (!$('f-size').hidden && $('size').value) { out.push(['Building size (sq ft)', fmt($('size').value)]); }
-            document.querySelectorAll('#details [data-detail], #f-brand [data-detail], #f-chain [data-detail]').forEach(function (el) {
+            document.querySelectorAll('#promoted [data-detail], #details [data-detail]').forEach(function (el) {
                 if (el.value.trim()) {
                     var lab = document.querySelector('label[for="' + el.id + '"]');
                     out.push([lab ? lab.textContent : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
@@ -614,7 +605,7 @@
         }
         function readDetails() {
             var out = {};
-            document.querySelectorAll('#details [data-detail], #f-brand [data-detail], #f-chain [data-detail]').forEach(function (el) {
+            document.querySelectorAll('#promoted [data-detail], #details [data-detail]').forEach(function (el) {
                 if (el.value.trim() && el.dataset.detail !== 'building_sf') { out[el.dataset.detail] = el.value.trim(); }
             });
             return out;
@@ -785,22 +776,17 @@
                             : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the likely range.'
                             : 'Below your break-even of ' + fmt(be) + ' on most days.';
                     }
-                    var brandLine = '';
-                    if (d.brand_known === true) { brandLine = 'Based on ' + d.brand_matched + ' locations.'; }
-                    else if (d.brand_known === false && d.chain_size_used) { brandLine = 'Based on coffee chains of a similar size.'; }
-                    else if (d.brand_known === false) { brandLine = 'Based on the average for this type of business.'; }
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
                         + '<div class="range">Most days: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
                         + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
-                        + (brandLine ? '<div class="brand-line">' + esc(brandLine) + '</div>' : '')
                         + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
                         + '<div class="download"><button type="button" class="btn btn-outline" id="download">Download Report</button></div>';
                     $('left').textContent = d.remaining != null ? d.remaining + ' ' + (d.remaining === 1 ? 'estimate' : 'estimates') + ' left' : '';
                     if (d.remaining != null) { storeLeft(d.remaining); }
                     $('services').hidden = false;
-                    state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, brandLine: brandLine, isWash: !t || t.key === 'car_wash',
+                    state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, isWash: !t || t.key === 'car_wash',
                                    address: state.address, lat: state.lat, lon: state.lon, pin: state.located === 'pin', inputs: inputsList(), date: new Date() };
                     $('download').addEventListener('click', downloadReport);
                     mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (most days ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
@@ -925,7 +911,6 @@
                 line(r.unit, 'normal', 13, MED, 24);
                 line('Most days: ' + fmt(r.d.p25) + ' to ' + fmt(r.d.p75), 'normal', 12, DARK, 17);
                 if (r.beLine) { line(r.beLine, 'normal', 12, DARK, 17); }
-                if (r.brandLine) { line(r.brandLine, 'normal', 10.5, MED, 15); }
 
                 y += 22; rule(); y += 34;
                 line('Get Started', 'bold', 15, DARK, 19);
