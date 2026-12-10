@@ -243,6 +243,11 @@
         html.embed .talk { background: #fff; border: 1px solid var(--border); }
         html.embed .note { max-width: none; margin: 0; border: 0; border-top: 1px solid var(--border-light); padding: 24px 28px 32px; }
         @media (max-width: 600px) { html.embed .panel, html.embed .note { padding-left: 16px; padding-right: 16px; } }
+        /* scroll reveal: hidden only once JS adds .rv, shown when .rv-in is added */
+        .rv { opacity: 0; transform: translateY(48px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--rv-d, 0s); }
+        .rv.rv-up { transform: translateY(-48px); }
+        .rv.rv-in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
     </style>
 </head>
 <body>
@@ -904,7 +909,7 @@
                 if (r.beLine) { line(r.beLine, 'normal', 12, DARK, 17); }
 
                 y += 22; rule(); y += 34;
-                line('Get a Clearer Picture', 'bold', 15, DARK, 19);
+                line('Get Started', 'bold', 15, DARK, 19);
                 line('This estimate is a starting point. Here is how we help you plan with confidence.', 'normal', 10.5, MED, 15, 480);
                 y += 18;
                 // the offers side by side, each with its own link
@@ -980,6 +985,38 @@
                 if (e.key === 'Escape' && !dlg.open && window.parent !== window) { window.parent.postMessage('calc-close', '*'); }
             });
         }
+    })();
+    </script>
+    <script>
+    /* scroll reveal: items fade in as they scroll into view, from either direction */
+    (function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var groups = ['.note'];
+        var items = [];
+        groups.forEach(function(sel) {
+            document.querySelectorAll(sel).forEach(function(el, i) {
+                el.style.setProperty('--rv-d', (Math.min(i, 4) * 0.09) + 's');
+                items.push(el);
+            });
+        });
+        /* show once 8% inside the screen; hide only when fully off screen, and remember which side it left from */
+        function check() {
+            queued = false;
+            var h = window.innerHeight;
+            items.forEach(function(el) {
+                var r = el.getBoundingClientRect();
+                if (!r.width && !r.height) return;   /* hidden (e.g. a closed panel): keep its state */
+                if (r.top < h * 0.92 && r.bottom > h * 0.08) { el.classList.add('rv-in'); }
+                else if (r.top >= h) { el.classList.remove('rv-in', 'rv-up'); }
+                else if (r.bottom <= 0) { el.classList.remove('rv-in'); el.classList.add('rv-up'); }
+            });
+        }
+        var queued = false;
+        function onScroll() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+        items.forEach(function(el) { el.classList.add('rv'); });
+        check();   /* same tick as adding .rv, so items already on screen never flash */
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
     })();
     </script>
     <script data-goatcounter="https://robedbeauvileowen.goatcounter.com/count" data-goatcounter-settings='{"allow_frame": true}' async src="//gc.zgo.at/count.js"></script>

@@ -52,7 +52,7 @@
         h1, h2, h3 { letter-spacing: -0.01em; line-height: 1.2; }
         h2 { font-size: 2rem; font-weight: 700; max-width: 780px; }
         .lede { color: var(--muted); font-size: 1.08rem; max-width: 700px; margin-top: 12px; }
-        section { padding: 64px 0; border-top: 1px solid var(--line); }
+        section { padding: 160px 0; border-top: 1px solid var(--line); }
         section.band { background: var(--band); border-top-color: #d6e4ef; }
         section.dark { background: var(--navy); color: var(--white); border-top: 0; }
         section.dark h2 { color: var(--white); }
@@ -624,7 +624,7 @@
         }
         @media (max-width: 640px) {
             .wrap { padding: 0 16px; }
-            section { padding: 48px 0; }
+            section { padding: 112px 0; }
             h2 { font-size: 1.75rem; }
             .hero { padding: 56px 0 0; min-height: 0; }
             .hero h1 { font-size: 2.5rem; }
@@ -648,6 +648,11 @@
         *, *::before, *::after { border-radius: 0 !important; }
         .portrait, .demo-legend i.dot, .demo-legend i.pin, .stepper li b, .note li::before, .lg.site, .lg.wash, .why-map, .help-card img { border-radius: 50% !important; }
         .demo-map { overflow: hidden; }
+        /* scroll reveal: hidden only once JS adds .rv, shown when .rv-in is added */
+        .rv { opacity: 0; transform: translateY(48px); transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1); transition-delay: var(--rv-d, 0s); }
+        .rv.rv-up { transform: translateY(-48px); }
+        .rv.rv-in { opacity: 1; transform: none; }
+        @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
     </style>
 </head>
 <body>
@@ -922,7 +927,7 @@
                         <p>Start with an estimate, or tell us what you're evaluating and we'll help you scope the right analysis.</p>
                     </div>
                     <div class="hero-cta">
-                        <a href="contact.html" class="btn btn-solid" data-goatcounter-click="home-cta-clearer-picture">Get a Clearer Picture</a>
+                        <a href="contact.html" class="btn btn-solid" data-goatcounter-click="home-cta-clearer-picture">Get Started</a>
                         <a href="https://calendly.com/rbeauvile-anipointresearch" class="btn btn-line" target="_blank" rel="noopener" data-goatcounter-click="home-book-call">Book a 15-Minute Call</a>
                     </div>
                 </div>
@@ -1168,6 +1173,38 @@
     })();
     </script>
     <script src="calc-popup.js" defer></script>
+    <script>
+    /* scroll reveal: items fade in as they scroll into view, from either direction */
+    (function() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var groups = ['.fact', '#why h2, #why .lede, #why .why-body, #why .why-map', '#services h2', '.help-grid > .help-card', '#approach h2', '.point', '#studies', '.cta-box'];
+        var items = [];
+        groups.forEach(function(sel) {
+            document.querySelectorAll(sel).forEach(function(el, i) {
+                el.style.setProperty('--rv-d', (Math.min(i, 4) * 0.09) + 's');
+                items.push(el);
+            });
+        });
+        /* show once 8% inside the screen; hide only when fully off screen, and remember which side it left from */
+        function check() {
+            queued = false;
+            var h = window.innerHeight;
+            items.forEach(function(el) {
+                var r = el.getBoundingClientRect();
+                if (!r.width && !r.height) return;   /* hidden (e.g. a closed panel): keep its state */
+                if (r.top < h * 0.92 && r.bottom > h * 0.08) { el.classList.add('rv-in'); }
+                else if (r.top >= h) { el.classList.remove('rv-in', 'rv-up'); }
+                else if (r.bottom <= 0) { el.classList.remove('rv-in'); el.classList.add('rv-up'); }
+            });
+        }
+        var queued = false;
+        function onScroll() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+        items.forEach(function(el) { el.classList.add('rv'); });
+        check();   /* same tick as adding .rv, so items already on screen never flash */
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+    })();
+    </script>
     <script data-goatcounter="https://robedbeauvileowen.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </body>
