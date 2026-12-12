@@ -263,7 +263,7 @@
         <section class="hero">
             <span class="eyebrow">Car Count Calculator</span>
             <h1>How Busy Will Your Site Be?</h1>
-            <p>The calculator is complimentary. Enter an address to get a daily car count, a likely range (25th-75th percentile) and a one-page report to share.</p>
+            <p>The calculator is complimentary. Enter an address to get a daily car count, a typical range and a one-page report to share.</p>
         </section>
 
         <div class="container">
@@ -382,7 +382,7 @@
                 <ul>
                     <li><strong>It's a guide for planning, not a promise.</strong> Actual traffic and sales can be higher or lower.</li>
                     <li><strong>The number is a typical day once you're open and settled in.</strong> The first months are often slower while people find you.</li>
-                    <li><strong>"Most days" is the likely range.</strong> Busy days, slow days and bad weather can fall outside it.</li>
+                    <li><strong>The typical range runs from a slow year to a strong year</strong>, so the actual figure can fall outside it. Busy days, slow days and bad weather also vary.</li>
                     <li><strong>The site itself matters too.</strong> Things like the exact lot, how easy it is to get in and out, how visible it is from the road, nearby competitors, prices and how the business is run all change results. A full study looks at these.</li>
                     <li><strong>Don't rely on it alone</strong> to buy land, sign a lease or apply for a loan. Talk with us or your own advisor first.</li>
                     <li>Car washes are shown in cars a day. Other businesses are shown in customers on a weekday.</li>
@@ -773,13 +773,13 @@
                     var be = breakeven(), beLine = '';
                     if (be) {
                         beLine = d.p25 >= be ? 'Above your break-even of ' + fmt(be) + ' even on slow days.'
-                            : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the likely range.'
-                            : 'Below your break-even of ' + fmt(be) + ' on most days.';
+                            : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the typical range.'
+                            : 'Below your break-even of ' + fmt(be) + ' across the typical range.';
                     }
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
-                        + '<div class="range">Most days: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
+                        + '<div class="range">Typical range: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
                         + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
                         + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
                         + '<div class="download"><button type="button" class="btn btn-outline" id="download">Download Report</button></div>';
@@ -789,7 +789,7 @@
                     state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, isWash: !t || t.key === 'car_wash',
                                    address: state.address, lat: state.lat, lon: state.lon, pin: state.located === 'pin', inputs: inputsList(), date: new Date() };
                     $('download').addEventListener('click', downloadReport);
-                    mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (most days ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
+                    mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (typical range ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
                     track('calc-result');
                 } else {
                     $('result').className = 'result notice';
@@ -909,7 +909,8 @@
                 y += 46;
                 line(fmt(r.d.median), 'bold', 48, DARK, 26);
                 line(r.unit, 'normal', 13, MED, 24);
-                line('Most days: ' + fmt(r.d.p25) + ' to ' + fmt(r.d.p75), 'normal', 12, DARK, 17);
+                line('Typical range: ' + fmt(r.d.p25) + ' to ' + fmt(r.d.p75), 'normal', 12, DARK, 17);
+                line('From a slow year to a strong year', 'normal', 9.5, LIGHT, 15);
                 if (r.beLine) { line(r.beLine, 'normal', 12, DARK, 17); }
 
                 y += 22; rule(); y += 34;
@@ -946,10 +947,13 @@
                 row([{ text: 'or email ' }, { text: EMAIL, url: 'mailto:' + EMAIL }], 10);
 
                 y += 22; rule(); y += 26;
-                line('This is a planning estimate for a typical day once the business is open and settled in. Most days fall in the range above '
-                    + '(25th to 75th percentile); busy days, slow days and bad weather can fall outside it. The exact lot, access, visibility, '
-                    + 'competitors, prices and operations all affect results, so don\'t rely on this estimate alone to buy land, sign a lease '
-                    + 'or apply for a loan.', 'normal', 8.5, LIGHT, 12, NARROW);
+                line('This is a planning estimate for a typical day once the business is open and settled in. The typical range runs '
+                    + 'from a slow year to a strong year for this site, so the actual figure can fall outside it'
+                    + (r.isWash ? '; in validation against operating car washes, only 17% came in below their slow-year estimate and projections '
+                        + 'were typically within about 25% of the actual count' : '')
+                    + '. Day-to-day volume also varies with weather and season. The exact lot, access, visibility, competitors, prices and '
+                    + 'operations all affect results, so don\'t rely on this estimate alone to buy land, sign a lease or apply for a loan.',
+                    'normal', 8.5, LIGHT, 12, NARROW);
                 return y;
             }
 
