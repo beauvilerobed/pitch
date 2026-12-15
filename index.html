@@ -264,17 +264,6 @@
         footer ul { flex-wrap: wrap; gap: 20px; }
 
         /* Dialogs */
-        #about-dialog { border: 0; margin: auto; border-radius: 10px; padding: 0; max-width: 760px; width: calc(100% - 32px); box-shadow: 0 30px 80px rgba(0,0,0,0.35); }
-        #about-dialog::backdrop { background: rgba(10,18,31,0.6); }
-        .dlg-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--line); }
-        .dlg-head h3 { font-size: 1.1rem; }
-        .close { background: none; border: 0; font-size: 1.6rem; line-height: 1; cursor: pointer; color: var(--faint); }
-        .about { display: grid; grid-template-columns: 96px 1fr; gap: 24px; padding: 28px 24px 32px; }
-        .portrait { width: 96px; height: 96px; border-radius: 50%; background: var(--navy); color: var(--white); display: grid; place-items: center; font-weight: 800; font-size: 1.6rem; }
-        .about .name { font-size: 1.2rem; font-weight: 800; }
-        .about .title { color: var(--faint); font-size: 0.92rem; margin-bottom: 16px; }
-        .about h4 { font-size: 0.95rem; margin: 18px 0 4px; }
-        .about p { color: var(--muted); font-size: 0.96rem; }
 
         /* Dashboard popups (ported from homepage.html) */
         .demo-dialog {
@@ -638,7 +627,6 @@
             .product { padding: 16px 0; }
             .product::after { left: -10px; right: -10px; }
             .product ul { grid-template-columns: 1fr; }
-            .about { grid-template-columns: 1fr; }
             .view .demo-stats { grid-template-columns: 1fr 1fr; }
             .view .demo-stats div { border-left: 0; border-top: 1px solid var(--line); }
             .hero-cta .btn { width: 100%; text-align: center; }
@@ -1016,24 +1004,6 @@
         </div>
     </footer>
 
-    <dialog id="about-dialog" aria-labelledby="about-title">
-        <div class="dlg-head">
-            <h3 id="about-title">Who's Behind AniPoint</h3>
-            <button type="button" class="close" aria-label="Close">&times;</button>
-        </div>
-        <div class="about">
-            <!-- Placeholder until a headshot is supplied: swap for <img src="images/founder.jpg" alt="..."> -->
-            <div class="portrait" aria-hidden="true">RB</div>
-            <div>
-                <div class="name">Robed Beauvile-Owen, PhD</div>
-                <div class="title">Founder, PhD in Mathematics, analytics and forecasting</div>
-                <p>Choosing a site comes down to predicting how customers will behave before the doors open. I spent more than four years building forecasting models for businesses, including models that showed teams which campaigns would work two months before the results came in.</p>
-                <h4>Why AniPoint</h4>
-                <p>Opening a new location is one of the biggest decisions a business makes, and a single traffic count rarely tells the whole story. I started AniPoint to give companies, owners and their lenders a clear, independent answer, documented so it holds up to review.</p>
-                <p style="margin-top:16px"><a href="https://www.linkedin.com/in/robedbeauvile/" target="_blank" rel="noopener" class="arrow">Connect on LinkedIn</a></p>
-            </div>
-        </div>
-    </dialog>
 
 <dialog class="demo-dialog demo-report" id="report-site" aria-labelledby="report-site-title">
             <div class="demo-dialog-head">
@@ -1081,16 +1051,12 @@
     (function() {
         function openDialog(d) { d.showModal(); }
         document.querySelectorAll('dialog').forEach(function(d) {
-            d.querySelector('.close, .demo-close').addEventListener('click', function() { d.close(); });
+            var x = d.querySelector('.demo-close'); if (x) x.addEventListener('click', function() { d.close(); });
             d.addEventListener('click', function(e) {
                 var r = d.getBoundingClientRect();
                 if (e.target === d && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) d.close();
             });
         });
-        document.querySelectorAll('[data-about]').forEach(function(a) {
-            a.addEventListener('click', function(e) { e.preventDefault(); openDialog(document.getElementById('about-dialog')); });
-        });
-        if (location.hash === '#about') openDialog(document.getElementById('about-dialog'));
         // Sample report buttons open the report in a popup; the link stays as a new-tab fallback.
         document.querySelectorAll('[data-report]').forEach(function(a) {
             a.addEventListener('click', function(e) {
@@ -1262,6 +1228,7 @@
     })();
     </script>
     <script src="calc-popup.js" defer></script>
+    <script src="about-popup.js" defer></script>
     <script>
     /* scroll reveal: items fade in as they scroll into view, from either direction */
     (function() {
