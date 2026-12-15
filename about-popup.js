@@ -51,7 +51,7 @@
         + '<div class="ap-body">'
         +   '<div class="ap-portrait" aria-hidden="true"><img src="' + base + 'images/map-opportunity.svg" alt="" width="96" height="96"><span class="ap-pulse"></span><span class="ap-pulse"></span></div>'
         +   '<div>'
-        +     '<div class="ap-name">Robed Beauvile-Owen, PhD</div>'
+        +     '<div class="ap-name">Robed Beauvile-Owen</div>'
         +     '<div class="ap-title">Founder, PhD in Mathematics, analytics and forecasting</div>'
         +     '<p>Choosing a site comes down to predicting how customers will behave before the doors open. I spent more than four years building forecasting models for businesses, including models that showed teams which campaigns would work two months before the results came in.</p>'
         +     '<h4>Why AniPoint</h4>'
