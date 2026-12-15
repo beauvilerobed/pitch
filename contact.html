@@ -232,6 +232,21 @@
         .rv.rv-up { transform: translateY(-48px); }
         .rv.rv-in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+        /* page head on an aerial photo; its text rises in on load */
+        .page-head { background: linear-gradient(100deg, rgba(10,18,31,0.93) 0%, rgba(15,26,43,0.84) 55%, rgba(15,26,43,0.62) 100%), url('images/cta.jpg') center / cover no-repeat, var(--primary); }
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        .page-head .container > * { animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        .page-head .container > :nth-child(2) { animation-delay: 0.12s; }
+        .page-head .container > :nth-child(3) { animation-delay: 0.24s; }
+        /* coverage map: rings pulse out from the site */
+        .map-pulse { position: relative; width: 200px; margin: 30px auto 4px; line-height: 0; }
+        .map-pulse img { width: 200px; height: 200px; border: 2px solid var(--primary); border-radius: 50% !important; }
+        .map-pulse span { position: absolute; left: 50%; top: 50%; width: 52%; aspect-ratio: 1; border: 2px solid var(--accent); border-radius: 50% !important;
+            opacity: 0; transform: translate(-50%, -50%) scale(0.08); animation: pulse 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; pointer-events: none; }
+        .map-pulse span + span { animation-delay: 1.8s; }
+        @keyframes pulse { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.08); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .page-head .container > * { animation: none; } .map-pulse span { display: none; } }
     </style>
 </head>
 <body>
@@ -282,6 +297,7 @@
                         <li>Help choosing the right report for your site</li>
                     </ul>
                 </div>
+                <div class="map-pulse" aria-hidden="true"><img src="images/map-opportunity.svg" alt="" width="200" height="200"><span></span><span></span></div>
             </aside>
 
             <section class="panel" aria-labelledby="form-title">

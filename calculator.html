@@ -248,6 +248,24 @@
         .rv.rv-up { transform: translateY(-48px); }
         .rv.rv-in { opacity: 1; transform: none; }
         @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+        /* motion: the heading and card rise in on load, each step slides in, the result counts up */
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        @keyframes step-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+        .hero > *, .calc { animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        .hero > :nth-child(2) { animation-delay: 0.1s; }
+        .hero > :nth-child(3) { animation-delay: 0.2s; }
+        .calc { animation-delay: 0.3s; }
+        .calc .panel:not([hidden]) { animation: step-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        /* result: typical range as a band, the estimate as a marker, break-even as a tick */
+        .rbar { position: relative; max-width: 420px; height: 34px; margin: 18px auto 0; }
+        .rbar .track { position: absolute; left: 0; right: 0; top: 15px; height: 4px; background: var(--border-light); }
+        .rbar .band { position: absolute; top: 9px; height: 16px; background: rgba(3, 136, 197, 0.28); transform-origin: var(--o, 50%) 50%;
+            animation: grow 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) 0.2s both; }
+        .rbar .mid { position: absolute; top: 3px; width: 4px; height: 28px; margin-left: -2px; background: var(--primary); animation: rise 0.5s ease 0.6s both; }
+        .rbar .be { position: absolute; top: 0; height: 34px; border-left: 2px dashed var(--secondary); }
+        @keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .hero > *, .calc, .calc .panel:not([hidden]), .rbar .band, .rbar .mid { animation: none; } }
     </style>
 </head>
 <body>
@@ -304,7 +322,7 @@
                         <div id="promoted" style="display: contents"></div>
                     </div>
                     <details class="advanced" id="advanced">
-                        <summary>Advanced options <span>Optional. Skip any you don't know.</span></summary>
+                        <summary>Additional options <span>Optional. Skip any you don't know.</span></summary>
                         <div class="details-grid" id="details"></div>
                     </details>
 
@@ -436,6 +454,29 @@
         var $ = function (id) { return document.getElementById(id); };
         function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
         function fmt(n) { return Number(n).toLocaleString('en-US'); }
+        var STILL = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // the estimate counts up from zero; the final text is always the exact formatted number
+        function countUp(el, to) {
+            if (STILL || !el || !(to > 0)) { return; }
+            var t0 = null;
+            (function frame(t) {
+                if (t0 === null) { t0 = t; }
+                var p = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 3);
+                el.textContent = fmt(p < 1 ? Math.round(to * e) : to);
+                if (p < 1) { requestAnimationFrame(frame); }
+            })(performance.now());
+        }
+        // typical range as a band with the estimate marked; break-even as a dashed tick when given
+        function rangeBar(lo, mid, hi, be) {
+            if (!(hi > lo)) { return ''; }
+            var min = Math.min(lo, be || lo) * 0.7, max = Math.max(hi, be || hi) * 1.25, w = max - min;
+            var x = function (v) { return ((v - min) / w * 100).toFixed(2) + '%'; };
+            var origin = ((mid - lo) / (hi - lo) * 100).toFixed(1) + '%';
+            return '<div class="rbar" aria-hidden="true"><div class="track"></div>'
+                + '<div class="band" style="left:' + x(lo) + ';width:' + ((hi - lo) / w * 100).toFixed(2) + '%;--o:' + origin + '"></div>'
+                + (be ? '<div class="be" style="left:' + x(be) + '"></div>' : '')
+                + '<div class="mid" style="left:' + x(mid) + '"></div></div>';
+        }
         function track(name) { if (window.goatcounter && window.goatcounter.count) { window.goatcounter.count({ path: name, title: name, event: true }); } }
 
         function browserId() {
@@ -552,7 +593,7 @@
             // keep the break-even only while the unit stays the same (cars a day vs customers a weekday)
             var keepBreakeven = $('d-breakeven') && $('d-breakeven').dataset.wash === String(!!isWash) ? $('d-breakeven').value : '';
             box.innerHTML = ''; promoted.innerHTML = '';
-            // the fields that change this type's estimate sit next to the business type; the rest under Advanced
+            // the fields that change this type's estimate sit next to the business type; the rest under Additional options
             var lead = ((state.catalog.estimate_fields || {})[t ? t.key : ''] || []);
             var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || []);
             if (t && !isWash && !t.needs_building_sf) {   // optional size, used where the estimate can take it
@@ -779,6 +820,7 @@
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
+                        + rangeBar(d.p25, d.median, d.p75, be)
                         + '<div class="range">Typical range: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
                         + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
                         + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
@@ -789,6 +831,7 @@
                     state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, isWash: !t || t.key === 'car_wash',
                                    address: state.address, lat: state.lat, lon: state.lon, pin: state.located === 'pin', inputs: inputsList(), date: new Date() };
                     $('download').addEventListener('click', downloadReport);
+                    countUp($('result').querySelector('.number'), d.median);
                     mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (typical range ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
                     track('calc-result');
                 } else {

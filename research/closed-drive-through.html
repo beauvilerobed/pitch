@@ -287,6 +287,24 @@
             figure { padding: 14px 10px 12px; }
             .downloads li { flex-direction: column; gap: 2px; }
         }
+
+        @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+        .page-head .container > * { animation: rise 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+        .page-head .container > :nth-child(2) { animation-delay: 0.12s; }
+        .page-head .container > :nth-child(3) { animation-delay: 0.24s; }
+        @media (prefers-reduced-motion: reduce) { .page-head .container > * { animation: none; } }
+        /* page head on the highway photo (contact.html's head uses a path that only works at the site root) */
+        .page-head { background: linear-gradient(100deg, rgba(10,18,31,0.93) 0%, rgba(15,26,43,0.84) 55%, rgba(15,26,43,0.62) 100%), url('../images/hero.jpg') center / cover no-repeat, var(--primary); }
+        .post { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 26px; align-items: center; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .post:hover { transform: translateY(-3px); box-shadow: 0 16px 32px -18px rgba(15,26,43,0.4); }
+        .post-thumb img { display: block; width: 140px; height: 140px; border-radius: 50% !important; transition: transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1); }
+        .post:hover .post-thumb img { transform: rotate(-4deg) scale(1.04); }
+        @media (max-width: 600px) { .post { grid-template-columns: 1fr; gap: 16px; } .post-thumb img { width: 110px; height: 110px; } }
+        /* charts grow in as they scroll into view */
+        .anim .f-bar { transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.9s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0s); }
+        .anim figure svg path { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) var(--d, 0s); }
+        .anim figure.in .f-bar, .anim figure.in svg path { transform: none; }
+        @media (prefers-reduced-motion: reduce) { .post, .post-thumb img { transition: none; } .post:hover, .post:hover .post-thumb img { transform: none; } }
     </style>
 </head>
 <body>
@@ -404,6 +422,39 @@
             var open = primaryNav.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         });
+    })();
+    </script>
+    <script>
+    /* charts grow in and headline numbers count up as they scroll into view */
+    (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+        var figs = document.querySelectorAll('.article figure'), nums = document.querySelectorAll('.numbers b');
+        if (!figs.length && !nums.length) return;
+        document.body.classList.add('anim');
+        figs.forEach(function (f) {
+            f.querySelectorAll('.f-bar').forEach(function (b, k) { b.style.setProperty('--d', (k * 0.1) + 's'); });
+            f.querySelectorAll('.chart-wide svg path, .chart-narrow svg path').forEach(function (p, k) { p.style.setProperty('--d', ((k % 26) * 0.04) + 's'); });
+        });
+        function countUp(b) {
+            var text = b.textContent, m = text.match(/\d[\d,]*(\.\d+)?/); if (!m) return;
+            var to = parseFloat(m[0].replace(/,/g, '')), dec = m[1] ? m[1].length - 1 : 0, t0 = null;
+            var head = text.slice(0, m.index), tail = text.slice(m.index + m[0].length);
+            (function frame(t) {
+                if (t0 === null) t0 = t;
+                var p = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - p, 3);
+                b.textContent = p < 1 ? head + (to * e).toFixed(dec) + tail : text;
+                if (p < 1) requestAnimationFrame(frame);
+            })(performance.now());
+        }
+        var ob = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                ob.unobserve(e.target);
+                if (e.target.tagName === 'FIGURE') e.target.classList.add('in'); else e.target.querySelectorAll('b').forEach(countUp);
+            });
+        }, { threshold: 0.25 });
+        figs.forEach(function (f) { ob.observe(f); });
+        document.querySelectorAll('.numbers').forEach(function (n) { ob.observe(n); });
     })();
     </script>
     <script data-goatcounter="https://robedbeauvileowen.goatcounter.com/count"
