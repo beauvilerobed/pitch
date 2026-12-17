@@ -101,6 +101,11 @@
         .advanced summary span { font-weight: 400; color: var(--text-light); margin-left: 6px; font-size: 0.86rem; }
         .advanced summary:hover { color: var(--primary); }
         .details-grid { margin-top: 16px; }
+        .own-sites { margin-top: 22px; }
+        .own-title { font-weight: 600; font-size: 0.92rem; color: var(--secondary); margin: 0; }
+        .own-title span { font-weight: 400; color: var(--text-light); margin-left: 6px; font-size: 0.86rem; }
+        .own-grid > .field.own-addr { grid-column: span 4; }
+        .result .own { margin-top: 10px; font-size: 0.95rem; color: var(--text-medium); }
         .errors { color: var(--warn); font-size: 0.92rem; margin-top: 12px; }
         .agree { margin-top: 14px; font-size: 0.82rem; color: var(--text-light); }
         .errors:empty { display: none; }
@@ -175,7 +180,7 @@
 
         @media (max-width: 860px) {
             .grid, .type-box, .details-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .span-2, .span-4, .details-grid > .field { grid-column: 1 / -1; }
+            .span-2, .span-4, .details-grid > .field, .own-grid > .field.own-addr { grid-column: 1 / -1; }
             .span-1 { grid-column: span 1; }
             .site-header nav li:not(:last-child) { display: none; }
         }
@@ -324,6 +329,17 @@
                     <details class="advanced" id="advanced">
                         <summary>Additional options <span>Optional. Skip any you don't know.</span></summary>
                         <div class="details-grid" id="details"></div>
+                        <div class="own-sites">
+                            <p class="own-title">Already run other locations? <span>Add up to 3 with their real counts to sharpen this estimate.</span></p>
+                            <div class="details-grid own-grid">
+                                <div class="field own-addr"><label for="own-a1">Address</label><input type="text" id="own-a1" maxlength="200" placeholder="Street, city, state"></div>
+                                <div class="field"><label for="own-c1" class="own-unit">Cars a day</label><input type="number" id="own-c1" min="1" max="100000" inputmode="numeric"></div>
+                                <div class="field own-addr"><label for="own-a2">Address</label><input type="text" id="own-a2" maxlength="200" placeholder="Street, city, state"></div>
+                                <div class="field"><label for="own-c2" class="own-unit">Cars a day</label><input type="number" id="own-c2" min="1" max="100000" inputmode="numeric"></div>
+                                <div class="field own-addr"><label for="own-a3">Address</label><input type="text" id="own-a3" maxlength="200" placeholder="Street, city, state"></div>
+                                <div class="field"><label for="own-c3" class="own-unit">Cars a day</label><input type="number" id="own-c3" min="1" max="100000" inputmode="numeric"></div>
+                            </div>
+                        </div>
                     </details>
 
                     <p class="errors" id="site-errors" role="alert"></p>
@@ -622,6 +638,17 @@
                 + '<input type="number" id="d-breakeven" min="1" max="100000" inputmode="numeric" data-wash="' + !!isWash + '">';
             box.appendChild(bw);
             if (keepBreakeven) { $('d-breakeven').value = keepBreakeven; }
+            // the other locations' counts are in the same unit as the estimate
+            document.querySelectorAll('.own-unit').forEach(function (l) { l.textContent = isWash ? 'Cars a day' : 'Customers a weekday'; });
+        }
+        // The visitor's other locations with a real count; rows missing either part are skipped
+        function readOwnSites() {
+            var out = [];
+            [1, 2, 3].forEach(function (i) {
+                var a = $('own-a' + i).value.trim(), c = Number($('own-c' + i).value);
+                if (a && c > 0) { out.push({ address: a, count: c }); }
+            });
+            return out;
         }
         function breakeven() {
             var v = $('d-breakeven') ? Number($('d-breakeven').value) : 0;
@@ -790,7 +817,8 @@
             var body = { lat: state.lat, lon: state.lon, client_id: CLIENT_ID, address: state.address, company_website: $('company_website').value,
                          business: t ? t.key : 'car_wash', wash_type: $('wash').value, bays: Number($('bays').value) || 1,
                          building_sf: buildingSize(),
-                         located_by: state.located, matched_address: state.matched, ref_tag: REF, details: readDetails() };
+                         located_by: state.located, matched_address: state.matched, ref_tag: REF, details: readDetails(),
+                         own_sites: readOwnSites() };
             errBox.textContent = '';
             var label = btn === $('find') ? 'Find Site' : btn.textContent; btn.disabled = true; btn.textContent = 'Checking...';
             waitForCheck().then(function (token) {
@@ -817,12 +845,22 @@
                             : d.p75 >= be ? 'Your break-even of ' + fmt(be) + ' falls inside the typical range.'
                             : 'Below your break-even of ' + fmt(be) + ' across the typical range.';
                     }
+                    var own = d.own_sites, ownLine = '';
+                    if (own && own.used) {
+                        var pct = Math.round(Math.abs(own.change) * 100);
+                        ownLine = 'Adjusted to your ' + (own.used === 1 ? 'other location' : own.used + ' other locations') + ': '
+                            + (pct === 0 ? 'no change' : (own.change > 0 ? 'up ' : 'down ') + pct + '%') + '.';
+                    }
+                    if (own && own.not_found) {
+                        ownLine += (ownLine ? ' ' : '') + (own.not_found === 1 ? 'One address' : own.not_found + ' addresses') + ' couldn’t be found and ' + (own.not_found === 1 ? 'was' : 'were') + ' skipped.';
+                    }
                     $('result').className = 'result';
                     $('result').innerHTML = '<div class="label">Your estimate</div>'
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
                         + rangeBar(d.p25, d.median, d.p75, be)
                         + '<div class="range">Typical range: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
                         + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
+                        + (ownLine ? '<div class="own">' + esc(ownLine) + '</div>' : '')
                         + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
                         + '<div class="download"><button type="button" class="btn btn-outline" id="download">Download Report</button></div>';
                     $('left').textContent = d.remaining != null ? d.remaining + ' ' + (d.remaining === 1 ? 'estimate' : 'estimates') + ' left' : '';
@@ -830,6 +868,7 @@
                     $('services').hidden = false;
                     state.last = { kind: kind, unit: unit, d: d, be: be, beLine: beLine, isWash: !t || t.key === 'car_wash',
                                    address: state.address, lat: state.lat, lon: state.lon, pin: state.located === 'pin', inputs: inputsList(), date: new Date() };
+                    if (ownLine) { state.last.inputs.push(['Your other locations', ownLine]); }
                     $('download').addEventListener('click', downloadReport);
                     countUp($('result').querySelector('.number'), d.median);
                     mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (typical range ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
