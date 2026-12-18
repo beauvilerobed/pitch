@@ -637,9 +637,12 @@
                     el.type = f.kind === 'number' ? 'number' : 'text';
                     if (f.kind === 'number') { el.min = f.min; el.max = f.max; el.inputMode = 'numeric'; } else { el.maxLength = f.max; }
                 }
-                el.id = id; el.dataset.detail = f.key;
+                el.id = id; el.dataset.detail = f.key; el.dataset.label = f.label.replace(/ /g, ' ');
                 if (keep[f.key]) { el.value = keep[f.key]; }
                 var label = document.createElement('label'); label.htmlFor = id; label.textContent = f.label;
+                if (lead.indexOf(f.key) >= 0) {   // the estimate uses it, but it can be left blank
+                    var note = document.createElement('small'); note.textContent = 'Optional'; label.appendChild(note);
+                }
                 wrap.appendChild(label); wrap.appendChild(el);
                 if (lead.indexOf(f.key) >= 0) { wrap.dataset.lead = lead.indexOf(f.key); leadWraps.push(wrap); } else { box.appendChild(wrap); }
             });
@@ -677,7 +680,7 @@
             document.querySelectorAll('#promoted [data-detail], #details [data-detail]').forEach(function (el) {
                 if (el.value.trim()) {
                     var lab = document.querySelector('label[for="' + el.id + '"]');
-                    out.push([lab ? lab.textContent.replace(/ /g, ' ') : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
+                    out.push([el.dataset.label || (lab ? lab.textContent : el.dataset.detail), el.type === 'number' ? fmt(el.value) : el.value.trim()]);
                 }
             });
             return out;
