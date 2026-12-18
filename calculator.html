@@ -128,6 +128,9 @@
         .result.notice .message { font: 600 1.3rem var(--head); color: var(--text-dark); max-width: 560px; margin: 6px auto 0; }
         .result.notice .actions { justify-content: center; margin-top: 16px; }
         .result .be { margin-top: 12px; font-size: 0.98rem; font-weight: 600; color: var(--secondary); }
+        .result .safe { margin-top: 10px; font-size: 0.98rem; color: var(--text-medium); }
+        .result .safe strong { color: var(--text-dark); }
+        .result .road, .result .why { margin-top: 10px; font-size: 0.9rem; color: var(--text-light); }
         .result .download { margin-top: 18px; }
         .offers { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-top: 28px; }
         .offer { display: flex; flex-direction: column; padding: 22px 24px; border: 1px solid var(--border); }
@@ -555,10 +558,10 @@
                          { key: 'self_service', label: 'Self-serve', bays: true }, { key: 'hand_wash', label: 'Hand wash', bays: false }]
         };
         var SAMPLE_RESULTS = {
-            car_wash: { median: 530, p25: 400, p75: 690, unit: 'cars per day', tier_label: 'Based on measured car counts' },
-            coffee_drive_thru: { median: 590, p25: 420, p75: 750, unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
-            fast_food_drive_thru: { median: 1030, p25: 720, p75: 1320, unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
-            other: { median: 270, p25: 175, p75: 510, unit: 'customers per weekday', tier_label: 'Based on industry data' }
+            car_wash: { median: 530, p25: 400, p75: 690, safe_min: 240, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'The rare wash below it in our tests was an older wash due for a rebuild.', unit: 'cars per day', tier_label: 'Based on measured car counts' },
+            coffee_drive_thru: { median: 590, p25: 420, p75: 750, safe_min: 250, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
+            fast_food_drive_thru: { median: 1030, p25: 720, p75: 1320, safe_min: 470, safe_min_note: 'More than 9 out of 10 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
+            other: { median: 270, p25: 175, p75: 510, safe_min: 95, safe_min_note: 'This is an early estimate: we haven’t checked this business type against real sites yet.', unit: 'customers per weekday', tier_label: 'Based on industry data' }
         };
         function sample(path, body) {
             return new Promise(function (resolve) {
@@ -803,6 +806,7 @@
         $('edit-address').addEventListener('click', function () { go(1); $('street').focus(); });
 
         // ---- 3. result ----
+        var ROAD_NOTE = 'The counted road is more than 1 km from this spot. Most sites that fell below their safe minimum sat on a quieter street than the counted road, so check the traffic in front of the site.';
         var MESSAGES = {
             limit_reached: 'You’ve used all 10 estimates.',
             no_road: 'We can’t estimate this spot automatically yet. We can study it for you.',
@@ -859,6 +863,10 @@
                         + '<div class="number">' + fmt(d.median) + '</div><div class="unit">' + unit + '</div>'
                         + rangeBar(d.p25, d.median, d.p75, be)
                         + '<div class="range">Typical range: <strong>' + fmt(d.p25) + '</strong> to <strong>' + fmt(d.p75) + '</strong></div>'
+                        + (d.safe_min != null ? '<div class="safe">Safe minimum: <strong>' + fmt(d.safe_min) + '</strong> ' + unit + '.'
+                            + (d.safe_min_note ? ' ' + esc(d.safe_min_note) : '') + '</div>' : '')
+                        + (d.safe_min_reason ? '<div class="why">' + esc(d.safe_min_reason) + '</div>' : '')
+                        + (d.check_road ? '<div class="road">' + esc(ROAD_NOTE) + '</div>' : '')
                         + (beLine ? '<div class="be">' + esc(beLine) + '</div>' : '')
                         + (ownLine ? '<div class="own">' + esc(ownLine) + '</div>' : '')
                         + '<div class="site">' + esc(kind) + ', ' + esc(state.address) + '</div>'
@@ -872,6 +880,7 @@
                     $('download').addEventListener('click', downloadReport);
                     countUp($('result').querySelector('.number'), d.median);
                     mail += 'Estimate: about ' + fmt(d.median) + ' ' + unit + ' (typical range ' + fmt(d.p25) + ' to ' + fmt(d.p75) + ')\n';
+                    if (d.safe_min != null) { mail += 'Safe minimum: ' + fmt(d.safe_min) + ' ' + unit + '\n'; }
                     track('calc-result');
                 } else {
                     $('result').className = 'result notice';
@@ -993,6 +1002,12 @@
                 line(r.unit, 'normal', 13, MED, 24);
                 line('Typical range: ' + fmt(r.d.p25) + ' to ' + fmt(r.d.p75), 'normal', 12, DARK, 17);
                 line('From a slow year to a strong year', 'normal', 9.5, LIGHT, 15);
+                if (r.d.safe_min != null) {
+                    line('Safe minimum: ' + fmt(r.d.safe_min) + ' ' + r.unit, 'normal', 12, DARK, 17);
+                    if (r.d.safe_min_note) { line(r.d.safe_min_note, 'normal', 9.5, LIGHT, 15); }
+                    if (r.d.safe_min_reason) { line(r.d.safe_min_reason, 'normal', 9.5, LIGHT, 15); }
+                    if (r.d.check_road) { line(ROAD_NOTE, 'normal', 9.5, LIGHT, 15); }
+                }
                 if (r.beLine) { line(r.beLine, 'normal', 12, DARK, 17); }
 
                 y += 22; rule(); y += 34;
