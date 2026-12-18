@@ -87,6 +87,10 @@
         .details-grid > .field { grid-column: span 2; }
         .field label { display: block; font-weight: 600; font-size: 0.86rem; margin-bottom: 6px; color: var(--secondary); }
         .field small { display: block; color: var(--text-light); font-size: 0.8rem; margin-top: 4px; }
+        /* Every box in a row lines up: the labels share the row's label space and sit on its bottom line */
+        .field { display: flex; flex-direction: column; }
+        .field > label { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: flex-end; }
+        .field > label small { font-weight: 400; margin-top: 2px; }
         input[type=text], input[type=number], select { width: 100%; height: 48px; font: 400 1rem var(--body); color: var(--text-dark); padding: 0 14px; border: 1px solid var(--border); border-radius: var(--radius); background-color: var(--white); }
         select { -webkit-appearance: none; appearance: none; padding-right: 38px; text-overflow: ellipsis;
                  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23475569' stroke-width='1.8'/%3E%3C/svg%3E");
@@ -326,7 +330,7 @@
                         <div class="field span-4"><label for="business">What kind of business?</label><select id="business"></select></div>
                         <div class="field span-2" id="f-wash"><label for="wash">Car wash type</label><select id="wash"></select></div>
                         <div class="field span-1" id="f-bays" hidden><label for="bays">Bays</label><input type="number" id="bays" min="1" max="20" value="1"></div>
-                        <div class="field span-2" id="f-size" hidden><label for="size">Building size (sq ft)</label><input type="number" id="size" min="200" max="200000" step="100"><small id="size-note">Needed to estimate this business</small></div>
+                        <div class="field span-2" id="f-size" hidden><label for="size">Building size (sq&nbsp;ft)<small id="size-note">Needed to estimate this business</small></label><input type="number" id="size" min="200" max="200000" step="100"></div>
                         <div id="promoted" style="display: contents"></div>
                     </div>
                     <details class="advanced" id="advanced">
@@ -550,7 +554,10 @@
                     pharmacy_drive_thru: [lanes],
                     gas_station: [{ key: 'fueling_positions', label: 'Fueling positions', kind: 'number', min: 1, max: 60 },
                                   { key: 'car_wash_on_site', label: 'Car wash on site', kind: 'choice', options: yn },
-                                  { key: 'food_service', label: 'Food or deli', kind: 'choice', options: yn }]
+                                  { key: 'food_service', label: 'Food or deli', kind: 'choice', options: yn },
+                                  { key: 'diesel', label: 'Diesel pumps', kind: 'choice', options: yn },
+                                  { key: 'near_highway_exit', label: 'Near a highway exit', kind: 'choice', options: yn },
+                                  { key: 'open_24_hours', label: 'Open 24 hours', kind: 'choice', options: yn }]
                 };
             })(),
             wash_types: [{ key: 'express', label: 'Express tunnel', bays: false }, { key: 'flex_serve', label: 'Flex-serve', bays: false },
@@ -616,8 +623,9 @@
             var lead = ((state.catalog.estimate_fields || {})[t ? t.key : ''] || []);
             var fields = (state.catalog.common_details || []).concat((state.catalog.details || {})[t ? t.key : ''] || []);
             if (t && !isWash && !t.needs_building_sf) {   // optional size, used where the estimate can take it
-                fields = fields.concat([{ key: 'building_sf', label: 'Building size (sq ft)', kind: 'number', min: 200, max: 200000 }]);
+                fields = fields.concat([{ key: 'building_sf', label: 'Building size (sq\u00a0ft)', kind: 'number', min: 200, max: 200000 }]);
             }
+            var leadWraps = [];
             fields.forEach(function (f) {
                 var wrap = document.createElement('div'); wrap.className = 'field';
                 var id = 'd-' + f.key, el;
@@ -633,7 +641,11 @@
                 if (keep[f.key]) { el.value = keep[f.key]; }
                 var label = document.createElement('label'); label.htmlFor = id; label.textContent = f.label;
                 wrap.appendChild(label); wrap.appendChild(el);
-                if (lead.indexOf(f.key) >= 0) { wrap.className = 'field span-2'; promoted.appendChild(wrap); } else { box.appendChild(wrap); }
+                if (lead.indexOf(f.key) >= 0) { wrap.dataset.lead = lead.indexOf(f.key); leadWraps.push(wrap); } else { box.appendChild(wrap); }
+            });
+            // next to the business type, in the estimate's own order; two fields share the last third (like State and ZIP)
+            leadWraps.sort(function (a, b) { return a.dataset.lead - b.dataset.lead; }).forEach(function (w) {
+                w.className = 'field ' + (leadWraps.length > 1 ? 'span-1' : 'span-2'); promoted.appendChild(w);
             });
             // Owner's own break-even: stays in the browser, only used to compare with the result
             var bw = document.createElement('div'); bw.className = 'field';
@@ -665,7 +677,7 @@
             document.querySelectorAll('#promoted [data-detail], #details [data-detail]').forEach(function (el) {
                 if (el.value.trim()) {
                     var lab = document.querySelector('label[for="' + el.id + '"]');
-                    out.push([lab ? lab.textContent : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
+                    out.push([lab ? lab.textContent.replace(/ /g, ' ') : el.dataset.detail, el.type === 'number' ? fmt(el.value) : el.value.trim()]);
                 }
             });
             return out;

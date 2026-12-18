@@ -192,7 +192,7 @@
         @media (max-width: 760px) {
             .help-grid, .help-overlay { grid-template-columns: 1fr; }
             .help-card + .help-card { border-left: 0; border-top: 1px solid var(--line); }
-            .help-overlay, .help-overlay.help-3 { position: relative; inset: auto; display: none; grid-template-columns: 1fr; }
+            .help-overlay, .help-overlay.help-3, .help-overlay.help-8 { position: relative; inset: auto; display: none; grid-template-columns: 1fr; }
             .help-viewport, .help-track { height: auto; }
             .help-track .help-card { flex-basis: 100%; padding-bottom: 44px; }
             .help-8 .help-card + .help-card { border-top: 0; border-left: 1px solid var(--line); }
@@ -880,16 +880,17 @@
                         <div class="slide-text">
                             <h3 class="cs-title">Car washes</h3>
                             <p class="cs-context">Back-tested on operating express washes across many states, including washes the model never saw.</p>
-                            <div class="stat"><b>8 in 10</b><span>When one site does twice the business of another, our model picks the busier one about 8 times in 10.</span></div><div class="stat"><b>~25%</b><span>Projections are typically within about 25% of the actual car count, against 39% for road traffic alone.</span></div>
+                            <div class="stat"><b>8 in 10</b><span>When one site does twice the business of another, our model picks the busier one about 8 times in 10.</span></div><div class="stat"><b>~25%</b><span>Projections are typically within about 25% of the actual car count.</span></div>
                         </div>
-                        <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 126" role="img" aria-label="Typical miss: AniPoint model about 25 percent, road traffic alone 39 percent"><text x="0" y="16" class="c-t">Typical miss (lower is better)</text><text x="0" y="53" class="c-l">AniPoint model</text><rect x="150" y="38" width="138.9" height="22" class="c-a"/><text x="296.9" y="54" class="c-v">about 25%</text><text x="0" y="99" class="c-l">Road traffic alone</text><rect x="150" y="84" width="216.7" height="22" class="c-b"/><text x="374.7" y="100" class="c-v">39%</text></svg></figure>
+                        <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 90" role="img" aria-label="Eight of ten dots filled: picks the busier wash about 8 times in 10"><text x="0" y="16" class="c-t">Picks the busier wash, out of 10</text><circle cx="18" cy="58" r="15" class="c-a"/><circle cx="60" cy="58" r="15" class="c-a"/><circle cx="102" cy="58" r="15" class="c-a"/><circle cx="144" cy="58" r="15" class="c-a"/><circle cx="186" cy="58" r="15" class="c-a"/><circle cx="228" cy="58" r="15" class="c-a"/><circle cx="270" cy="58" r="15" class="c-a"/><circle cx="312" cy="58" r="15" class="c-a"/><circle cx="354" cy="58" r="15" class="c-o"/><circle cx="396" cy="58" r="15" class="c-o"/></svg></figure>
                     </div>
                     <div class="slide" role="group" aria-roledescription="slide" aria-label="fuel and convenience">
                         <div class="slide-text">
                             <h3 class="cs-title">Fuel and convenience</h3>
-                            <p class="cs-context">Tested on operating fuel and convenience stations, with each region projected without its own data, using store size and fueling positions.</p>
-                            <div class="stat"><b>~30%</b><span>Projections are typically within about 30% of the actual customer count.</span></div>
+                            <p class="cs-context">Tested on operating fuel and convenience stations, with each region projected without its own data, using store size and fueling positions, then checked against fuel sales records.</p>
+                            <div class="stat"><b>8 in 10</b><span>When one station sells twice the fuel of another, our model picks the bigger seller about 8 times in 10.</span></div><div class="stat"><b>More than 9&nbsp;in&nbsp;10</b><span>Stations that did better than their safe minimum, each projected without its region's data.</span></div>
                         </div>
+                        <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 90" role="img" aria-label="Eight of ten dots filled: picks the bigger fuel seller about 8 times in 10"><text x="0" y="16" class="c-t">Picks the bigger fuel seller, out of 10</text><circle cx="18" cy="58" r="15" class="c-a"/><circle cx="60" cy="58" r="15" class="c-a"/><circle cx="102" cy="58" r="15" class="c-a"/><circle cx="144" cy="58" r="15" class="c-a"/><circle cx="186" cy="58" r="15" class="c-a"/><circle cx="228" cy="58" r="15" class="c-a"/><circle cx="270" cy="58" r="15" class="c-a"/><circle cx="312" cy="58" r="15" class="c-a"/><circle cx="354" cy="58" r="15" class="c-o"/><circle cx="396" cy="58" r="15" class="c-o"/></svg></figure>
                     </div>
                     <div class="slide" role="group" aria-roledescription="slide" aria-label="fast food drive-throughs">
                         <div class="slide-text">
@@ -930,22 +931,6 @@
                             <div class="stat"><b>386 / day</b><span>Projected for a stabilized year. The operating wash reported 355 a day in its first year.</span></div><div class="stat"><b>2.14x</b><span>Year-5 debt service coverage against the 1.15x SBA 7(a) minimum. Recommendation: proceed, with conditions.</span></div>
                         </div>
                         <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 226" role="img" aria-label="Projected 386 cars a day against 355 reported; coverage 2.14x against a 1.15x minimum"><text x="0" y="16" class="c-t">Daily car count</text><text x="0" y="53" class="c-l">Projected</text><rect x="150" y="38" width="214.4" height="22" class="c-a"/><text x="372.4" y="54" class="c-v">386</text><text x="0" y="99" class="c-l">Reported</text><rect x="150" y="84" width="197.2" height="22" class="c-b"/><text x="355.2" y="100" class="c-v">355</text><g transform="translate(0 126)"><text x="0" y="16" class="c-t">Year-5 debt service coverage</text><text x="0" y="50" class="c-l">This study</text><rect x="150" y="36" width="178.3" height="20" class="c-a"/><text x="336.3" y="51" class="c-v">2.14x</text><line x1="245.8" y1="28" x2="245.8" y2="74" class="c-m"/><text x="245.8" y="90" class="c-s" text-anchor="middle">SBA 7(a) minimum 1.15x</text></g></svg></figure>
-                    </div>
-                    <div class="slide" role="group" aria-roledescription="slide" aria-label="central Wisconsin fuel and convenience case">
-                        <div class="slide-text">
-                            <h3 class="cs-title">Fuel and convenience, central Wisconsin</h3>
-                            <p class="cs-context">A station projected without any data from its region, then checked against a weekday count of its customers.</p>
-                            <div class="stat"><b>477</b><span>Customers projected for a weekday, 6 AM to 6 PM. The station counted 709.</span></div><div class="stat"><b>~33%</b><span>Off from the count, in line with the typical miss of about 30% for fuel and convenience.</span></div>
-                        </div>
-                        <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 126" role="img" aria-label="Projected 477 customers against 709 counted"><text x="0" y="16" class="c-t">Customers on a weekday, 6 AM to 6 PM</text><text x="0" y="53" class="c-l">Projected</text><rect x="150" y="38" width="117.9" height="22" class="c-a"/><text x="275.9" y="54" class="c-v">477</text><text x="0" y="99" class="c-l">Counted</text><rect x="150" y="84" width="175.2" height="22" class="c-b"/><text x="333.2" y="100" class="c-v">709</text></svg></figure>
-                    </div>
-                    <div class="slide" role="group" aria-roledescription="slide" aria-label="Florida fast food drive-through case">
-                        <div class="slide-text">
-                            <h3 class="cs-title">Fast food drive-through, Tampa, Florida</h3>
-                            <p class="cs-context">A restaurant projected without any data from its region, then checked against a count of its busiest hour.</p>
-                            <div class="stat"><b>191</b><span>Customer vehicles projected for the busiest hour. The restaurant counted 151.</span></div><div class="stat"><b>~26%</b><span>Off from the count, in line with the typical miss of about 27% for fast food drive-throughs.</span></div>
-                        </div>
-                        <figure class="slide-chart"><svg class="cs-chart" viewBox="0 0 460 126" role="img" aria-label="Projected 191 customer vehicles in the busiest hour against 151 counted"><text x="0" y="16" class="c-t">Customer vehicles in the busiest hour</text><text x="0" y="53" class="c-l">Projected</text><rect x="150" y="38" width="265.3" height="22" class="c-a"/><text x="423.3" y="54" class="c-v">191</text><text x="0" y="99" class="c-l">Counted</text><rect x="150" y="84" width="209.7" height="22" class="c-b"/><text x="367.7" y="100" class="c-v">151</text></svg></figure>
                     </div>
                     <div class="slide" role="group" aria-roledescription="slide" aria-label="rural Ohio study">
                         <div class="slide-text">
