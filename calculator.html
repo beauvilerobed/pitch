@@ -568,7 +568,7 @@
             car_wash: { median: 530, p25: 400, p75: 690, safe_min: 240, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'The rare wash below it in our tests was an older wash due for a rebuild.', unit: 'cars per day', tier_label: 'Based on measured car counts' },
             coffee_drive_thru: { median: 590, p25: 420, p75: 750, safe_min: 250, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
             fast_food_drive_thru: { median: 1030, p25: 720, p75: 1320, safe_min: 470, safe_min_note: 'More than 9 out of 10 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
-            other: { median: 270, p25: 175, p75: 510, safe_min: 95, safe_min_note: 'This is an early estimate: we haven’t checked this business type against real sites yet.', unit: 'customers per weekday', tier_label: 'Based on industry data' }
+            other: { median: 270, p25: 175, p75: 510, safe_min: 95, safe_min_note: '', unit: 'customers per weekday', tier_label: 'Based on industry data' }
         };
         function sample(path, body) {
             return new Promise(function (resolve) {
