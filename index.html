@@ -269,34 +269,34 @@
 
         /* J: each step's heading and chart pin together as one unit and the next step pushes them out, so they never drift apart.
            Side by side from 1100px wide; below that, one centered column with the heading above its chart, pinned under the
-           site header when the screen is tall enough to hold a whole step. Fixed scroll room per step, not tied to screen height; the last step needs none, so the section ends right after it.
+           site header when the screen is tall enough to hold a whole step. Fixed scroll room per step, not tied to screen height; the last step needs none, so the section ends right after it. Padding under each step keeps a gap between the outgoing and incoming steps.
            The script only fades the steps that aren't in view; the layout needs no script. */
         @media (max-width: 1099px) {
             .st-pin { max-width: 600px; margin: 0 auto; }
         }
-        @media (min-width: 640px) and (max-width: 1099px) {
+        @media (max-width: 1099px) {
             .st-text { text-align: center; }
             .st-text p { margin-left: auto; margin-right: auto; }
             .st-fig .cs-chart, .f-pick .f-seg { margin-left: auto; margin-right: auto; }
             .big-t, .big, .f-ctx { text-align: center; }
         }
-        /* the closing call to action centers at the same widths, so the end of the page lines up with the story */
-        @media (min-width: 640px) and (max-width: 1099px) {
+        /* below 1100px the story and the closing call to action are one centered column, phones included */
+        @media (max-width: 1099px) {
             #process .cta-box { flex-direction: column; align-items: center; text-align: center; }
             #process .cta-box p { margin-left: auto; margin-right: auto; }
             #process .cta-box .hero-cta { justify-content: center; }
         }
         @media (min-width: 1100px) and (min-height: 560px) {
             .st + .st { margin-top: 0; }
-            .st { min-height: 660px; }
-            .st:last-child { min-height: 0; }
+            .st { min-height: 700px; padding-bottom: 64px; }
+            .st:last-child { min-height: 0; padding-bottom: 0; }
             .st-pin { position: sticky; top: calc(64px + 8vh); display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 72px; align-items: start; }
             .st-pin .st-fig { margin: 0; }
         }
         @media (max-width: 1099px) and (min-height: 600px) {
             .st + .st { margin-top: 0; }
-            .st { min-height: 780px; }
-            .st:last-child { min-height: 0; }
+            .st { min-height: 820px; padding-bottom: 56px; }
+            .st:last-child { min-height: 0; padding-bottom: 0; }
             .st-pin { position: sticky; top: 80px; }
         }
         @media (min-width: 1100px) and (min-height: 560px), (max-width: 1099px) and (min-height: 600px) {
@@ -938,11 +938,11 @@
                     <div class="st">
                       <div class="st-pin">
                         <div class="st-text" data-step="1">
-                            <h3>Our models and studies, applied across 22 states</h3>
-                            <p>National chains and independent operators, big metros and small towns, from Washington to Florida.</p>
+                            <h3>Experience across 22 states</h3>
+                            <p>Projections, estimates and studies covering national chains and independent operators, big metros and small towns, from Washington to Florida.</p>
                         </div>
                         <figure class="st-fig fig-1">
-                            <svg class="cs-chart map" viewBox="0 28 462 336" role="img" aria-label="Tile map of the United States with the 22 states where our models and studies have been applied shaded: AZ, CA, CO, FL, ID, IL, IN, LA, MA, MD, MI, MN, NJ, NY, OH, OR, PA, TX, UT, VA, WA, WI">
+                            <svg class="cs-chart map" viewBox="0 28 462 336" role="img" aria-label="Tile map of the United States with the 22 states with our projections, estimates and studies shaded: AZ, CA, CO, FL, ID, IL, IN, LA, MA, MD, MI, MN, NJ, NY, OH, OR, PA, TX, UT, VA, WA, WI">
                                 <rect x="1" y="28" width="38" height="38" rx="2" class="c-tile"/><text x="20.0" y="51.5" class="c-tile-t" text-anchor="middle">AK</text>
                                 <rect x="421" y="28" width="38" height="38" rx="2" class="c-tile"/><text x="440.0" y="51.5" class="c-tile-t" text-anchor="middle">ME</text>
                                 <rect x="379" y="70" width="38" height="38" rx="2" class="c-tile"/><text x="398.0" y="93.5" class="c-tile-t" text-anchor="middle">VT</text>
