@@ -262,6 +262,10 @@
         .f-row { opacity: 0.35; transition: opacity 0.25s ease; }
         .f-ctx { display: none; }
         .f-ctx { margin: 0 0 16px; color: var(--text); font-size: 1rem; font-weight: 500; }
+        /* one sentence after the step's subline, for the industry picked */
+        .st-text .why { display: none; }
+        .st-pin:has(#ind-wash:checked) .why.v-wash, .st-pin:has(#ind-fuel:checked) .why.v-fuel,
+        .st-pin:has(#ind-food:checked) .why.v-food, .st-pin:has(#ind-coffee:checked) .why.v-coffee { display: inline; }
         #ind-wash:checked ~ .f-body .row-wash, #ind-fuel:checked ~ .f-body .row-fuel,
         #ind-food:checked ~ .f-body .row-food, #ind-coffee:checked ~ .f-body .row-coffee { opacity: 1; }
         #ind-wash:checked ~ .f-body p.v-wash, #ind-fuel:checked ~ .f-body p.v-fuel,
@@ -1001,7 +1005,7 @@
                       <div class="st-pin">
                         <div class="st-text" data-step="2">
                             <h3>Back the stronger site with confidence</h3>
-                            <p>Proven on car washes, fuel stations, and fast food and coffee drive-throughs.</p>
+                            <p>Proven in car care, fuel and convenience, and drive-through food and drink.</p>
                         </div>
                         <figure class="st-fig fig-2">
                             <p class="big-t">When we project one site at least 25% ahead, we're right</p>
@@ -1034,7 +1038,7 @@
                       <div class="st-pin">
                         <div class="st-text" data-step="3">
                             <h3>Few sites fell below their safe minimum</h3>
-                            <p>Pick an industry to see what its projections tell you.</p>
+                            <p>Pick an industry to see what its projections tell you.<span class="why v-wash"> An aging wash due for a rebuild can run lighter.</span><span class="why v-fuel"> Side-street stations can trail the rest.</span><span class="why v-food"> Sites set back from the main road may come in lower.</span><span class="why v-coffee"> Spots off the main road can see fewer cars.</span></p>
                         </div>
                         <figure class="st-fig fig-3">
                             <fieldset class="f-pick">
