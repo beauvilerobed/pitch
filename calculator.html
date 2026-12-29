@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Car Count Calculator | AniPoint Site Research</title>
+    <title>Site Estimate Calculator | AniPoint Site Research</title>
     <meta name="description" content="Enter an address to see how many cars a day a site could get. Covers all 50 states.">
     <link rel="icon" type="image/svg+xml" href='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="20" fill="%230f1a2b"/><text x="128" y="186" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="170" letter-spacing="-4" text-anchor="middle" fill="%23ffffff">A</text></svg>'>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -291,9 +291,9 @@
 
     <main>
         <section class="hero">
-            <span class="eyebrow">Car Count Calculator</span>
+            <span class="eyebrow">Site Estimate Calculator</span>
             <h1>How Busy Will Your Site Be?</h1>
-            <p>The calculator is complimentary. Enter an address to get a daily car count, a typical range and a one-page report to share.</p>
+            <p>The calculator is complimentary. Enter an address to get a daily estimate, a typical range and a one-page report to share.</p>
         </section>
 
         <div class="container">
@@ -365,7 +365,7 @@
                     <div class="hp" aria-hidden="true"><label for="company_website">Company website</label><input type="text" id="company_website" tabindex="-1" autocomplete="off"></div>
                     <p class="errors" id="map-errors" role="alert"></p>
                     <div class="actions">
-                        <button type="button" class="btn btn-solid" id="confirm" data-goatcounter-click="calc-confirm-site">Show My Car Count</button>
+                        <button type="button" class="btn btn-solid" id="confirm" data-goatcounter-click="calc-confirm-site">Show My Estimate</button>
                         <button type="button" class="linkish" id="edit-address">Change address</button>
                     </div>
                     <p class="agree">By getting an estimate, you agree to our <a href="terms.html">Terms of Use</a> and <a href="privacy.html">Privacy Policy</a>.</p>
@@ -565,9 +565,9 @@
                          { key: 'self_service', label: 'Self-serve', bays: true }, { key: 'hand_wash', label: 'Hand wash', bays: false }]
         };
         var SAMPLE_RESULTS = {
-            car_wash: { median: 530, p25: 400, p75: 690, safe_min: 240, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'The rare wash below it in our tests was an older wash due for a rebuild.', unit: 'cars per day', tier_label: 'Based on measured car counts' },
-            coffee_drive_thru: { median: 590, p25: 420, p75: 750, safe_min: 250, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
-            fast_food_drive_thru: { median: 1030, p25: 720, p75: 1320, safe_min: 470, safe_min_note: 'More than 9 out of 10 sites like this one do better.', safe_min_reason: 'Sites below it in our tests mostly sat on a quieter street than the counted road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
+            car_wash: { median: 530, p25: 400, p75: 690, safe_min: 240, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'Watch for aging washes due for a rebuild.', unit: 'cars per day', tier_label: 'Based on measured car counts' },
+            coffee_drive_thru: { median: 590, p25: 420, p75: 750, safe_min: 250, safe_min_note: '19 out of 20 sites like this one do better.', safe_min_reason: 'Watch for spots off the main road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
+            fast_food_drive_thru: { median: 1030, p25: 720, p75: 1320, safe_min: 470, safe_min_note: 'More than 9 out of 10 sites like this one do better.', safe_min_reason: 'Watch for sites set back from the main road.', unit: 'customers per weekday', tier_label: 'Based on measured customer counts' },
             other: { median: 270, p25: 175, p75: 510, safe_min: 95, safe_min_note: '', unit: 'customers per weekday', tier_label: 'Based on industry data' }
         };
         function sample(path, body) {
@@ -717,7 +717,7 @@
             // building size: required for some, optional for the rest, not asked for car washes
             $('f-size').hidden = !(t && t.needs_building_sf);
             renderDetails(t, isWash);
-            $('confirm').textContent = isWash ? 'Show My Car Count' : 'Show My Estimate';
+            $('confirm').textContent = 'Show My Estimate';
         }
         call('/api/catalog').then(function (r) {
             state.catalog = r.ok ? r.data : SAMPLE_CATALOG;
@@ -821,7 +821,7 @@
         $('edit-address').addEventListener('click', function () { go(1); $('street').focus(); });
 
         // ---- 3. result ----
-        var ROAD_NOTE = 'The counted road is more than 1 km from this spot. Most sites that fell below their safe minimum sat on a quieter street than the counted road, so check the traffic in front of the site.';
+        var ROAD_NOTE = 'This spot sits off the main road, so check the traffic right in front of the site.';
         var MESSAGES = {
             limit_reached: 'You’ve used all 10 estimates.',
             no_road: 'We can’t estimate this spot automatically yet. We can study it for you.',
@@ -854,7 +854,7 @@
                 if (d.error === 'bot') { errBox.textContent = 'The security check didn’t go through. Please wait a moment and try again.'; return; }
                 if (d.error === 'business') { errBox.textContent = 'Please check your business choice in step 1.'; return; }
                 var kind = t ? (t.key === 'car_wash' ? $('wash').selectedOptions[0].textContent + ' car wash' : t.label) : 'Car wash';
-                var mail = 'From the car count calculator\nBusiness: ' + kind + '\n';
+                var mail = 'From the estimate calculator\nBusiness: ' + kind + '\n';
                 var contactHref = function (m) { return 'contact.html?site=' + encodeURIComponent(state.address) + '&msg=' + encodeURIComponent(m); };
                 if (r.ok && d.median != null) {
                     var unit = d.unit === 'cars per day' ? 'cars a day' : 'customers a weekday';
@@ -929,7 +929,7 @@
                 track(btn.dataset.quote);
                 list.forEach(function (v) { track('calc-want-' + v.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '')); });
                 var need = card.dataset.need || list.join(' + ');   // several services show as one combined choice on the form
-                var msg = (state.mail || 'From the car count calculator\n') + 'Interested in: ' + list.join(', ') + '\n';
+                var msg = (state.mail || 'From the estimate calculator\n') + 'Interested in: ' + list.join(', ') + '\n';
                 var win = EMBED && window.top !== window ? window.top : window;   // leave the homepage popup too
                 win.location.href = 'contact.html?need=' + encodeURIComponent(need) + '&site=' + encodeURIComponent(state.address) + '&msg=' + encodeURIComponent(msg);
             });
